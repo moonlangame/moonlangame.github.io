@@ -1667,7 +1667,7 @@ body.fluide .c-url{word-break:break-all;font-size:13px}
 <div id="app"></div>
 <script>
 'use strict';
-const BUILD = '0a78d100';
+const BUILD = '8a9fde81';
 // MoonLAN — moteur de règles (v0.1)
 // Pur JavaScript, sans dépendance : utilisable tel quel dans l'appli (navigateur) et dans la simulation (Node).
 // Les décisions des joueurs arrivent de l'extérieur (tablettes ou joueurs simulés) via l'objet `ask`.
@@ -1721,7 +1721,11 @@ function rng(seed) {
 // Glitch : 1 infection par nuit sous 16 joueurs, 2 de 16 à 29, 3 à partir de 30
 // D74 : duel final. L'IA Rebelle encore connectée empêche la victoire des Hackers (ou des Internautes s'il n'y a plus de Hacker) ;
 // dans ce duel, elle perd son immunité à la Purge (et le rebond de D57 ne la protège plus)
-const duelIA = g => { const vv = vivants(g), ia = vv.find(p => roleJoue(p) === 'ia'); if (!ia || g.options.doom) return false;
+// D139 : un Élu (ou un Deepfake qui peut le devenir) tient encore l'IA en respect
+const eluControle = g => vivants(g).some(p => p.role === 'elu' || (p.role === 'deepfake' && (p.masque === 'elu' || g.players.some(x => !x.vivant && x.roleInitial === 'elu' && !(p.clones || []).includes(x.id)))));
+// D139 : en Doom Attack (aucun vrai Hacker), l'IA redevient purgeable dès que plus aucun Élu ne la contrôle, ou quand il ne reste que 3 joueurs
+const duelIA = g => { const vv = vivants(g), ia = vv.find(p => roleJoue(p) === 'ia'); if (!ia) return false;
+  if (g.options.doom) return !eluControle(g) || vv.length <= 3;
   const nH = vv.filter(p => p.camp === 'H').length, nI = vv.filter(p => p.camp === 'I').length;
   return nH === 0 || nH > nI || (nH >= 1 && nI < 3); };
 // D95 : l'IA échappe à tout contrôle la nuit — plus d'Élu (ni de Deepfake qui puisse le devenir), plus de liaison P2P : seule la Purge (en duel) peut encore l'arrêter
