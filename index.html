@@ -1668,7 +1668,7 @@ body.fluide .c-url{word-break:break-all;font-size:13px}
 <div id="app"></div>
 <script>
 'use strict';
-const BUILD = '39ea6c7b';
+const BUILD = '27c1f0ee';
 // MoonLAN — moteur de règles (v0.1)
 // Pur JavaScript, sans dépendance : utilisable tel quel dans l'appli (navigateur) et dans la simulation (Node).
 // Les décisions des joueurs arrivent de l'extérieur (tablettes ou joueurs simulés) via l'objet `ask`.
@@ -1766,6 +1766,8 @@ function nouvellePartie(roles, options = {}) {
 
 const P = (g, id) => g.players[id];
 const ciblesIA = nuit => Math.min(3, 1 + Math.floor((nuit - 1) / 2));
+// D146 : un Deepfake au visage d'IA ou de Glitch a autant de cibles que l'original
+const ciblesDeepfake = (g, ty) => ty === 'ia' ? ciblesIA(g.nuit) : ty === 'glitch' ? infectionsGlitch(g.players.length) : 1;
 const vivants = g => g.players.filter(p => p.vivant);
 // D89 : le Deepfake DEVIENT le personnage dont il porte le visage (effets passifs, immunités, chute…)
 const roleJoue = p => p ? (p.role === 'deepfake' && p.masque ? p.masque : p.role) : null;
@@ -1914,7 +1916,9 @@ function resoudreNuit(g, a, ask) {
   let dfAct = null;                                                      // { type, id } : action réellement jouée
   let dfVol = false;
   if (df && a.deepfake != null && P(g, a.deepfake) && !P(g, a.deepfake).vivant && !(df.clones || []).includes(a.deepfake)) { dfVol = true; df.masque = P(g, a.deepfake).roleInitial; df.masqueDe = a.deepfake; df.clones = [...(df.clones || []), a.deepfake]; }
-  else if (dfType && a.deepfakeAction != null && P(g, a.deepfakeAction) && a.deepfakeAction !== df.id && (dfType === 'foren' ? !P(g, a.deepfakeAction).vivant : P(g, a.deepfakeAction).vivant)) dfAct = { type: dfType, id: a.deepfakeAction };
+  else if (dfType && a.deepfakeAction != null) {
+    const ids = [...new Set([].concat(a.deepfakeAction))].filter(id => id != null && P(g, id) && id !== df.id && (dfType === 'foren' ? !P(g, id).vivant : P(g, id).vivant)).slice(0, ciblesDeepfake(g, dfType));
+    if (ids.length) dfAct = { type: dfType, id: ids[0], ids }; }
   const dfJoue = t => dfAct && dfAct.type === t ? P(g, dfAct.id) : null;
   // visage de Proxy : seconde protection, posée avant toute attaque (mêmes interdits que le Proxy)
   { const c = dfJoue('proxy'); if (c) { if (['ancien', 'ia'].includes(roleJoue(c))) log(g, 'action_deepfake', { type: 'proxy', id: c.id, issue: 'refus' }); else { g._protegeDf = c.id; log(g, 'action_deepfake', { type: 'proxy', id: c.id }); } } }
@@ -2023,12 +2027,12 @@ function resoudreNuit(g, a, ask) {
   if (ia && !bloque.has('ia') && a.ia != null) [].concat(a.ia).slice(0, ciblesIA(g.nuit)).forEach(id => { if (id != null && P(g, id) && P(g, id).vivant && id !== ia.id) deconnecter(g, id, 'ia', { direct: true }, ask); });
 
   // visage d'IA : passe outre le Proxy et l'Erreur 404 (sans effet sur l'IA elle-même ; bloqué si le Cypher l'a chiffré)
-  { const t4 = dfJoue('ia'); if (t4 && df.vivant) {
+  if (dfAct && dfAct.type === 'ia') dfAct.ids.map(id => P(g, id)).forEach(t4 => { if (!t4.vivant || !df.vivant) return;   // D146 : autant de nœuds que l'IA
       log(g, 'frappe_deepfake', { id: t4.id, ia: true });
       if (roleJoue(t4) === 'ia') log(g, 'attaque_echouee', { raison: 'ia_deepfake' });
       else if (g.chiffreId === df.id && a.cypher === df.id) log(g, 'attaque_echouee', { raison: 'cypher_deepfake' });
       else deconnecter(g, t4.id, 'deepfake', { direct: true, votants: [df.id] }, ask);
-  } }
+  });
 
   // 8. Script de l'Admin
   if (scriptCible != null) {
@@ -2047,8 +2051,8 @@ function resoudreNuit(g, a, ask) {
     });
   }
   // visage de Glitch : une infection
-  { const c = dfJoue('glitch'); if (c && c.vivant) { log(g, 'action_deepfake', { type: 'glitch', id: c.id });
-    if (!protege(c.id) && !['erreur404', 'ia', 'elu'].includes(roleJoue(c))) { c.infecte = true; if (c.pion) c.pion = false; } } }
+  if (dfAct && dfAct.type === 'glitch') dfAct.ids.map(id => P(g, id)).forEach(c => { if (!c.vivant) return; log(g, 'action_deepfake', { type: 'glitch', id: c.id });   // D146 : autant d'infections que le Glitch
+    if (!protege(c.id) && !['erreur404', 'ia', 'elu'].includes(roleJoue(c))) { c.infecte = true; if (c.pion) c.pion = false; } });
 
   // 10. Fake Newser : accusation privée (D21)
   if (role('fakenewser') && a.fakenews) { g.fnEnAttente = a.fakenews.filter(id => P(g, id).vivant); g.fnPaire = a.fakenews.slice(); a.fakenews.forEach(id => infos[id] = { ...(infos[id] || {}), fakenews: a.fakenews.find(x => x !== id) }); }
@@ -2106,7 +2110,7 @@ function resoudreNuit(g, a, ask) {
   if (avant.antivirus != null && antivirus != null) A('antivirus', avant.antivirus, antivirus);
   if (avant.pentesteur != null && pentest != null) A('pentesteur', avant.pentesteur, pentest);
   if (avant.deepfake != null && a.deepfake != null && df && df.masqueDe === a.deepfake && dfVol) A('deepfake', avant.deepfake, a.deepfake);
-  if (avant.deepfake != null && dfAct) A('deepfake', avant.deepfake, dfAct.id, { action: dfAct.type });
+  if (avant.deepfake != null && dfAct) A('deepfake', avant.deepfake, dfAct.ids.length > 1 ? dfAct.ids : dfAct.id, { action: dfAct.type });
   A('panne', null, a.panne);
   g.historique.push(H);
 
@@ -2394,7 +2398,7 @@ function verifierVictoire(g, moment) {
   log(g, 'fin', { vainqueur: w });
 }
 
-if (typeof module !== 'undefined') module.exports = { modDuJour, derniersVotes, coupleMixte, iaIncontrolable, roleJoue, actionDeepfake, ACTIONS_DEEPFAKE, campPorte, deepfakeGagne, sauvegarderLogs, PHENOMENES, roleSonde, duelIA, ciblesIA, ciblesHackers, infectionsGlitch, sainsAvantCrash, ROLES, ANOMALIES, rng, nouvellePartie, resoudreNuit, purge, deconnecter, verifierVictoire, vivants, estAnomalie };
+if (typeof module !== 'undefined') module.exports = { ciblesDeepfake, modDuJour, derniersVotes, coupleMixte, iaIncontrolable, roleJoue, actionDeepfake, ACTIONS_DEEPFAKE, campPorte, deepfakeGagne, sauvegarderLogs, PHENOMENES, roleSonde, duelIA, ciblesIA, ciblesHackers, infectionsGlitch, sainsAvantCrash, ROLES, ANOMALIES, rng, nouvellePartie, resoudreNuit, purge, deconnecter, verifierVictoire, vivants, estAnomalie };
 
 // MoonLAN — données des rôles, textes de carte, règles détaillées et script d'ambiance
 
@@ -2833,6 +2837,55 @@ function succesDe(gg) {
   if (J.filter(e => e.type === 'erreur404').length >= 2) ok.add('erreur404bis');
   if (de((e, p) => e.cause === 'purge' && p.converti).length) ok.add('contaminedemasque');
   { const d = gg.players.find(p => p.roleInitial === 'deepfake' && p.masque); if (d && campH(d.masque)) ok.add('fauxfrere'); }
+  { // D145 : coups d'éclat
+    const cle = e => e.phase + ':' + (e.phase === 'nuit' ? e.nuit : e.jour);
+    const grp = {}; morts.forEach(e => { (grp[cle(e)] = grp[cle(e)] || []).push(e); });
+    const G = Object.values(grp), CHAINE = ['mainmorte', 'surcharge', 'chute', 'p2p', 'parefeu', 'ancien'];
+    { const vivAvant = e => gg.players.length - morts.filter(x => J.indexOf(x) < J.indexOf(e)).length;   // connectés à la tombée de la nuit
+      if (G.some(L => L[0].phase === 'nuit' && L.length >= 8 && L.length * 2 >= vivAvant(L[0]))) ok.add('apocalypse'); }
+    if (G.some(L => { const c = L.filter(e => CHAINE.includes(e.cause)); return L[0].phase === 'nuit' && c.length >= 6 && new Set(c.map(e => e.cause)).size >= 2; })) ok.add('domino');
+    const nbH = gg.players.filter(estH).length;
+    G.forEach(L => { const mm = L.filter(e => e.cause === 'mainmorte' && e.phase === 'nuit' && estH(P(e.id))); if (mm.length < 4) return;
+      const i0 = J.indexOf(mm[0]), avant = morts.filter(e => J.indexOf(e) < i0 && estH(P(e.id))).length;
+      if (nbH - avant === mm.length) ok.add('ctrlaltsuppr'); });
+    if (morts.filter(e => e.cause === 'ia').length >= 12) ok.add('skynet');
+    if (J.filter(e => e.type === 'rebond_ia').length >= 3) ok.add('intouchable');
+    if (['internautes', 'classe'].includes(gg.vainqueur) && gg.players.filter(p => p.vivant).length <= 3 && gg.players.filter(p => ['hacker', 'agent'].includes(p.roleInitial)).length >= 10) ok.add('eradication');
+    if (morts.some(e => e.cause === 'surcharge' && P(e.id) && !estH(P(e.id)) && !estAno(P(e.id)) && morts.some(x => ['p2p', 'parefeu', 'ancien', 'chute'].includes(x.cause) && cle(x) === cle(e) && J.indexOf(x) > J.indexOf(e)))) ok.add('collateral');   // la surcharge relance la chaîne
+    if (morts.some(e => e.phase === 'nuit' && e.nuit === 1 && estAno(P(e.id)))) ok.add('bugdemarrage');
+    if (['internautes', 'classe'].includes(gg.vainqueur)) {   // remontada : à un moment, autant de Hackers que d'autres joueurs connectés
+      const vivant = new Set(gg.players.map(p => p.id)), conv = new Set(), H0 = p => ['hacker', 'agent'].includes(p.roleInitial) || conv.has(p.id);
+      let rem = false;
+      J.forEach(e => { if (e.type === 'contamination') conv.add(e.id); else if (e.type === 'deconnexion' && !e.annule) vivant.delete(e.id); else return;
+        const V = [...vivant].map(P), h = V.filter(H0).length; if (h > 0 && h >= V.length - h) rem = true; });
+      if (rem) ok.add('remontada'); }
+    // Deepfake
+    const dfM = morts.filter(e => e.role === 'deepfake' && e.masque);
+    if (dfM.some(e => e.masque === 'mainmorte' && morts.some(x => x.cause === 'mainmorte' && cle(x) === cle(e) && J.indexOf(x) > J.indexOf(e)))) ok.add('kamikaze');
+    if (dfM.some(e => e.masque === 'elu' && morts.some(x => x.cause === 'surcharge' && cle(x) === cle(e) && J.indexOf(x) > J.indexOf(e)))) ok.add('fauxprophete');
+    if (dfM.some(e => e.masque === 'glitch' && morts.some(x => x.cause === 'chute' && cle(x) === cle(e) && J.indexOf(x) > J.indexOf(e)))) ok.add('cloneinstable');
+    if (dfM.some(e => campH(e.masque) && e.cause === 'hackers')) ok.add('arroseur');
+    if (gg.players.some(p => p.roleInitial === 'deepfake' && (p.clones || []).length >= 3)) ok.add('usurpateur');
+  }
+  { // D147 : succès des Hackers
+    const winH = gg.vainqueur === 'hackers', vH = gg.players.filter(p => p.vivant && estH(p));
+    if (winH && vH.length === 1) ok.add('mohicans');
+    if (winH && vH.length >= 8) ok.add('ombres');
+    const nuitsH = nuits.filter(h => h.actions.some(x => x.r === 'hackers'));
+    const rate = J.some(e => (e.type === 'attaque_echouee' && ['proxy', 'patch', 'ia', 'erreur404'].includes(e.raison)) || (e.type === 'restauration' && e.cause === 'hackers'));
+    if (winH && !gg.options.doom && nuitsH.length >= 4 && !rate && nuitsH.every(h => morts.some(e => e.cause === 'hackers' && e.phase === 'nuit' && e.nuit === h.n))) ok.add('sansfaute');
+    const sondes = nuits.flatMap(h => h.actions.filter(x => x.r === 'datamineur' && x.cibles.length && estH(P(x.cibles[0]))).map(x => ({ n: h.n, dm: x.par, id: x.cibles[0] })));
+    if (winH && sondes.some(s => P(s.id).vivant)) ok.add('demasquevivant');
+    if (sondes.some(s => morts.some(e => e.id === s.dm && e.cause === 'hackers' && e.phase === 'nuit' && e.nuit === s.n + 1))) ok.add('contreattaque');
+    if (['datamineur', 'proxy', 'cypher'].every(r => gg.players.some(p => p.roleInitial === r && p.mort && p.mort.cause === 'hackers'))) ok.add('decapitation');
+    const jrs = H.filter(h => h.type === 'jour' && h.elimine != null);
+    if (winH && jrs.some(h => estH(P(h.elimine)) && Object.entries(h.votes || {}).filter(([v, c]) => +c === h.elimine && +v !== h.elimine && estH(P(+v))).length >= 3)) ok.add('sacrifice');
+    if (jrs.some(h => { if (!['datamineur', 'proxy'].includes(P(h.elimine).roleInitial)) return false; const V = Object.entries(h.votes || {}).filter(([v]) => estH(P(+v)));
+      return V.length >= 2 && V.every(([, c]) => +c === h.elimine); })) ok.add('sorcieres');   // tous les Hackers votants dans le même sens
+    if (gg.players.some(p => p.converti && p.partenaire != null && P(p.partenaire) && !estH(P(p.partenaire)))) ok.add('chevaltroie');
+    const cont = [...new Set(J.filter(e => e.type === 'contamination').map(e => e.id))];
+    if (winH && cont.length >= 3 && cont.every(id => P(id).vivant)) ok.add('infiltration');
+  }
   { const hp = gg.players.find(p => p.roleInitial === 'honeypot'); if (hp && hp.mort && (gg.coVainqueurs.has('honeypot') || gg.vainqueur === 'honeypot')) ok.add(hp.mort.phase === 'nuit' ? 'piegenocturne' : 'piegepublic'); }
   if (gg.players.some(p => p.pion && p.camp === 'H')) ok.add('idiotutile');
   { const lg = J.find(e => e.type === 'logs_sauvegardes'); if (lg && gg.jour > lg.expire && !sys.some(e => e.valide)) ok.add('logsperimes'); }
@@ -2995,7 +3048,8 @@ const VERBES_RAPPORT = {
   agent: (q, c) => `${q} contamine ${c[0]}`, ia: (q, c, x) => `${q} cible ${c.join(', ')}${x.bloque ? ' (bloquée par le Cypher)' : ''}`,
   glitch: (q, c, x) => `${q} infecte ${c.join(', ')}${x.bloque ? ' (bloqué par le Cypher)' : ''}`, fakenewser: (q, c) => `${q} fait circuler une infox sur ${c.join(' et ')}`,
   panne: (q, c) => `Panne réseau sur ${c[0]}`,
-  antivirus: (q, c) => `${q} désinfecte ${c[0]}`, pentesteur: (q, c) => `${q} lance un test d'intrusion sur ${c[0]}`, deepfake: (q, c) => `${q} vole l'identité de ${c[0]}`,
+  antivirus: (q, c) => `${q} désinfecte ${c[0]}`, pentesteur: (q, c) => `${q} lance un test d'intrusion sur ${c[0]}`, deepfake: (q, c, x) => { const L = c.join(', '), v = { kill: 'frappe', ia: 'supprime le nœud', proxy: 'protège', sonde: 'sonde', elu: 'examine', antivirus: 'désinfecte', glitch: 'infecte', pentest: "lance un test d'intrusion sur", foren: 'analyse' }[x && x.action];
+    return v ? `${q}, sous un visage volé, ${v} ${L}` : `${q} vole l'identité de ${c[0]}`; },   // D146
 };
 function rapportDe(gg) {
   const nm = id => id != null && gg.players[id] ? gg.players[id].nom : '?';
@@ -3395,7 +3449,9 @@ function actionsNuit(g, B) {
   if (dfk && a.deepfake == null) {   // D87 : sinon, le pouvoir du visage porté
     const ty = actionDeepfake(g, dfk), hors = vv.filter(p => p.id !== dfk.id);
     const c = ty === 'kill' ? r.pick(hors.filter(p => p.camp !== 'H')) : ty === 'foren' ? r.pick(g.players.filter(p => !p.vivant)) : ty === 'pentest' ? (r() < .3 ? r.pick(hors) : null) : ty ? r.pick(hors) : null;
-    if (c && r() < .8) a.deepfakeAction = c.id; }
+    if (c && r() < .8) { a.deepfakeAction = c.id;
+      const n = ['ia', 'glitch'].includes(ty) ? ciblesDeepfake(g, ty) : 1;   // D146 : visage d'IA / de Glitch → plusieurs cibles
+      if (n > 1) { const L = r.shuffle(hors.filter(p => p.id !== c.id)).slice(0, n - 1).map(p => p.id); a.deepfakeAction = [c.id, ...L]; } } }
   const fn = role('fakenewser')[0];
   if (fn) a.fakenews = r.shuffle(autres(fn.id)).slice(0, 2).map(p => p.id);
   return a;
@@ -4117,7 +4173,7 @@ function remplirBots(c) {
     case 'fakenewser': a.fakenews = au.fakenews && au.fakenews.length === 2 ? au.fakenews : null; break;
     case 'antivirus': a.antivirus = vivant(au.antivirus) ? au.antivirus : null; break;
     case 'pentesteur': a.pentest = vivant(au.pentest) ? au.pentest : null; break;
-    case 'deepfake': a.deepfake = au.deepfake != null && P_(au.deepfake) && !P_(au.deepfake).vivant ? au.deepfake : null; a.deepfakeAction = a.deepfake == null && au.deepfakeAction != null && P_(au.deepfakeAction) ? au.deepfakeAction : null; break;
+    case 'deepfake': a.deepfake = au.deepfake != null && P_(au.deepfake) && !P_(au.deepfake).vivant ? au.deepfake : null; { const L = [].concat(au.deepfakeAction ?? []).filter(id => id != null && P_(id)); a.deepfakeAction = a.deepfake == null && L.length ? (L.length > 1 ? L : L[0]) : null; } break;
   }
 }
 function votesBots() {
@@ -4283,7 +4339,7 @@ function actionTablette(tid, k, v) {
     case 'cypher': if (k === 'cypher' && vivant(v)) seul('cypher'); break;
     case 'antivirus': if (k === 'av' && vivant(v) && v !== pid && v !== g.antivirusDernier) seul('antivirus'); break;
     case 'pentesteur': if (k === 'pt' && vivant(v) && v !== pid) seul('pentest'); break;
-    case 'deepfake': if (k === 'mode-df') { S.nuit.dfMode = 'df'; a.deepfakeAction = null; } if (k === 'mode-dfa' && actionDeepfake(g, p)) { S.nuit.dfMode = 'dfa'; a.deepfake = null; } if (k === 'df' && P_(v) && !P_(v).vivant && !(p.clones || []).includes(v)) seul('deepfake'); if (k === 'dfa' && dfCibles(p).some(x => x.id === v)) seul('deepfakeAction');
+    case 'deepfake': if (k === 'mode-df') { S.nuit.dfMode = 'df'; a.deepfakeAction = null; } if (k === 'mode-dfa' && actionDeepfake(g, p)) { S.nuit.dfMode = 'dfa'; a.deepfake = null; } if (k === 'df' && P_(v) && !P_(v).vivant && !(p.clones || []).includes(v)) seul('deepfake'); if (k === 'dfa' && dfCibles(p).some(x => x.id === v)) { const n = ciblesDeepfake(g, actionDeepfake(g, p)); if (n > 1) { const L = bascule([].concat(a.deepfakeAction ?? []), v, n); a.deepfakeAction = L.length ? L : null; } else seul('deepfakeAction'); }   // D146
       if (k === 'df' && a.deepfake != null) a.deepfakeAction = null; if (k === 'dfa' && a.deepfakeAction != null) a.deepfake = null; break;   // D87 : deux choix exclusifs
     case 'datamineur': if (k === 'dm' && vivant(v) && p.role === 'datamineur') a.dm[pid] = v; break;
     case 'hackers': if (k === 'h' && vivant(v) && P_(v).camp !== 'H') { S.nuit.votesH = S.nuit.votesH || {}; const n = ciblesHackers(g.players.length); S.nuit.votesH[pid] = n > 1 ? bascule([].concat(S.nuit.votesH[pid] ?? []), v, n) : v; ciblesMajoritaires(); } break;
@@ -4449,10 +4505,10 @@ function actionPour(pid, c) {
       act.modes = [{ k: 'mode-df', titre: '🎭 Changer de visage', sous: volables.length ? `${volables.length} identité${volables.length > 1 ? 's' : ''} à voler` : 'aucune identité disponible', on: mode === 'df', off: !volables.length },
         { k: 'mode-dfa', titre: '⚡ Utiliser mon pouvoir', sous: ty ? LIB_DFA[ty] : (me.masque ? 'ce visage n\'a pas de pouvoir de nuit' : 'il te faut d\'abord un visage'), on: mode === 'dfa', off: !ty }];
       if (!mode) act.info.push({ t: 'Un seul choix cette nuit : touche l\'un des deux boutons.', c: 'aide' });
-      if (mode === 'dfa') { act.blocs.push(bloc('dfa', LIB_DFA[ty], dfCibles(me), 1, a.deepfakeAction));
+      if (mode === 'dfa') { { const n = ciblesDeepfake(g, ty); act.blocs.push(bloc('dfa', LIB_DFA[ty] + (n > 1 ? ` (jusqu'à ${n})` : ''), dfCibles(me), n, a.deepfakeAction)); }   // D146
         if (ty === 'kill') act.info.push({ t: 'Visage de Hacker : sans effet sur un Hacker.', c: 'rouge' });
         if (ty === 'pentest') act.info.push({ t: 'Usage unique. Menace : elle tombe. Sinon, c\'est toi qui tombes.', c: 'rouge' });
-        const t = a.deepfakeAction != null ? P_(a.deepfakeAction) : null;
+        const t = typeof a.deepfakeAction === 'number' ? P_(a.deepfakeAction) : null;
         if (t && ty === 'sonde') { const r = roleSonde(t); act.resultat = { role: r, nom: t.nom, txt: `${t.nom} est ${nomRole(r)}.` }; }
         if (t && ty === 'foren') { const l = S.logs[t.id]; act.resultat = { txt: `${t.nom} · cause : ${CAUSES_PRIVEES[t.mort.cause] || t.mort.cause}. ${l ? `Dernier log : soupçonne ${l.suspect || '—'}, confiance en ${l.confiance || '—'}, mot « ${l.mot || '—'} ».` : 'Aucun dernier log.'}` }; } }
       if (mode === 'df') { const b = bloc('df', 'Voler l\'identité de… (jamais deux fois la même)', g.players.filter(x => !x.vivant), 1, a.deepfake); b.bloque = cl; act.blocs.push(b); }
@@ -4740,7 +4796,7 @@ function rSaisie(c) {
     case 'cypher': return `<h4>Cypher (${esc(qui('cypher'))}) : joueur chiffré</h4>${chips(V, a.cypher, 'cypher')}${aucun('cypher', a.cypher == null)}`;
     case 'antivirus': return `<h4>Antivirus (${esc(qui('antivirus'))}) : joueur désinfecté${g.antivirusDernier != null && P_(g.antivirusDernier).vivant ? ` <span class="aide">(pas ${esc(P_(g.antivirusDernier).nom)}, désinfecté la veille)</span>` : ''}</h4>${chips(V.filter(p => p.role !== 'antivirus'), a.antivirus, 'av', new Set(g.antivirusDernier != null ? [g.antivirusDernier] : []))}${aucun('av', a.antivirus == null)}`;
     case 'pentesteur': return `<h4>Pentesteur (${esc(qui('pentesteur'))}) : test d'intrusion <span class="aide">(une seule fois · Hacker ou Anomalie → il tombe ; sinon le Pentesteur tombe)</span></h4>${chips(V.filter(p => p.role !== 'pentesteur'), a.pentest, 'pt')}${aucun('pt', a.pentest == null)}`;
-    case 'deepfake': return `<h4>Deepfake (${esc(qui('deepfake'))}) : identité volée <span class="aide">(chaque nuit s'il veut, jamais deux fois la même · actuelle : ${(() => { const d = joueurRole('deepfake'); return d && d.masque ? esc(P_(d.masqueDe).nom + ' = ' + nomRole(d.masque)) : 'aucune'; })()})</span></h4>${chips(g.players.filter(p => !p.vivant), a.deepfake, 'df', new Set((joueurRole('deepfake') || {}).clones || []), p => ` <span class="nb gris">${esc(nomRole(p.roleInitial))}</span>`)}${aucun('df', a.deepfake == null)}${(() => { const d = joueurRole('deepfake'), ty = actionDeepfake(g, d); return ty ? `<h4>OU pouvoir du visage (${esc(nomRole(d.masque))}) : ${esc(LIB_DFA[ty])} <span class="aide">· exclusif avec le changement d'identité</span></h4>${chips(dfCibles(d), a.deepfakeAction, 'dfa')}${aucun('dfa', a.deepfakeAction == null)}${(() => { const t = a.deepfakeAction != null ? P_(a.deepfakeAction) : null; return t && ty === 'sonde' ? `<div class="resultat"><div><b>${esc(t.nom)}</b> est <b>${esc(nomRole(roleSonde(t)))}</b></div></div>` : t && ty === 'foren' ? `<div class="resultat"><div><b>${esc(t.nom)}</b> · cause : <b>${esc(CAUSES_PRIVEES[t.mort.cause] || t.mort.cause)}</b>${S.logs[t.id] ? ` · log : ${esc(S.logs[t.id].suspect || '—')} / ${esc(S.logs[t.id].confiance || '—')} / « ${esc(S.logs[t.id].mot || '—')} »` : ''}</div></div>` : ''; })()}` : ''; })()}`;
+    case 'deepfake': return `<h4>Deepfake (${esc(qui('deepfake'))}) : identité volée <span class="aide">(chaque nuit s'il veut, jamais deux fois la même · actuelle : ${(() => { const d = joueurRole('deepfake'); return d && d.masque ? esc(P_(d.masqueDe).nom + ' = ' + nomRole(d.masque)) : 'aucune'; })()})</span></h4>${chips(g.players.filter(p => !p.vivant), a.deepfake, 'df', new Set((joueurRole('deepfake') || {}).clones || []), p => ` <span class="nb gris">${esc(nomRole(p.roleInitial))}</span>`)}${aucun('df', a.deepfake == null)}${(() => { const d = joueurRole('deepfake'), ty = actionDeepfake(g, d); return ty ? `<h4>OU pouvoir du visage (${esc(nomRole(d.masque))}) : ${esc(LIB_DFA[ty])}${ciblesDeepfake(g, ty) > 1 ? ` (jusqu'à ${ciblesDeepfake(g, ty)})` : ''} <span class="aide">· exclusif avec le changement d'identité</span></h4>${chips(dfCibles(d), a.deepfakeAction, 'dfa')}${aucun('dfa', a.deepfakeAction == null)}${(() => { const t = typeof a.deepfakeAction === 'number' ? P_(a.deepfakeAction) : null; return t && ty === 'sonde' ? `<div class="resultat"><div><b>${esc(t.nom)}</b> est <b>${esc(nomRole(roleSonde(t)))}</b></div></div>` : t && ty === 'foren' ? `<div class="resultat"><div><b>${esc(t.nom)}</b> · cause : <b>${esc(CAUSES_PRIVEES[t.mort.cause] || t.mort.cause)}</b>${S.logs[t.id] ? ` · log : ${esc(S.logs[t.id].suspect || '—')} / ${esc(S.logs[t.id].confiance || '—')} / « ${esc(S.logs[t.id].mot || '—')} »` : ''}</div></div>` : ''; })()}` : ''; })()}`;
     case 'datamineur': return g.players.filter(p => p.vivant && p.role === 'datamineur').map(dm => {
       const cible = a.dm[dm.id]; const t = cible != null ? P_(cible) : null;
       return `<h4>Data-Mineur ${esc(dm.nom)} : joueur sondé</h4>${chips(V.filter(p => p.id !== dm.id), cible, 'dm', new Set(), () => '').replace(/data-act="dm"/g, `data-act="dm" data-dm="${dm.id}"`)}
@@ -5005,7 +5061,10 @@ const ACT = {
   cypher: el => { S.nuit.a.cypher = el.dataset.id === '' ? null : +el.dataset.id; rendu(); },
   av: el => { const v = el.dataset.id === '' ? null : +el.dataset.id; S.nuit.a.antivirus = S.nuit.a.antivirus === v ? null : v; rendu(); },
   pt: el => { const v = el.dataset.id === '' ? null : +el.dataset.id; S.nuit.a.pentest = S.nuit.a.pentest === v ? null : v; rendu(); },
-  dfa: el => { const v = el.dataset.id === '' ? null : +el.dataset.id; S.nuit.a.deepfakeAction = S.nuit.a.deepfakeAction === v ? null : v; if (v != null) S.nuit.a.deepfake = null; rendu(); },
+  dfa: el => { const v = el.dataset.id === '' ? null : +el.dataset.id, d = joueurRole('deepfake'), n = d ? ciblesDeepfake(g, actionDeepfake(g, d)) : 1;   // D146
+    if (v != null && n > 1) { const L = bascule([].concat(S.nuit.a.deepfakeAction ?? []), v, n); S.nuit.a.deepfakeAction = L.length ? L : null; }
+    else S.nuit.a.deepfakeAction = S.nuit.a.deepfakeAction === v ? null : v;
+    if (v != null) S.nuit.a.deepfake = null; rendu(); },
   df: el => { const v = el.dataset.id === '' ? null : +el.dataset.id; S.nuit.a.deepfake = S.nuit.a.deepfake === v ? null : v; if (v != null) S.nuit.a.deepfakeAction = null; rendu(); },
   dm: el => { const d = +el.dataset.dm, id = +el.dataset.id; S.nuit.a.dm[d] = S.nuit.a.dm[d] === id ? null : id; rendu(); },
   grand: el => { S.grand = { id: +el.dataset.id }; rendu(); },
@@ -5821,7 +5880,7 @@ function completerDates(P) {
   manque.forEach(x => { for (let i = 1; i <= chrono.length; i++) if (x[4](chrono.slice(0, i).reverse())) { D[x[0]] = { date: chrono[i - 1].date || 0, partie: chrono[i - 1].id }; break; } });
   ecrireDatesSucces(D); return D;
 }
-const GROUPES_SUCCES = [["Premiers pas", ["premiere", "habitues", "veterans", "accro", "seance", "grand", "tailles", "comble", "feuilleton", "simulation", "legende", "xxl"]], ["Dénouements", ["securise", "crashdown", "ia", "glitch", "honeypot", "elu", "mainmorte", "fake", "corrompuegagne", "collection", "eclair", "blitz", "marathon", "vivants", "sanspertes", "dernier", "derniercarre", "fantomes", "infiltre", "commando", "gardien", "reseaueteint", "destinslies", "extinction", "aube", "boutonrouge", "retourneant", "cimetiere", "nuitsansfin", "infoxvirale"]], ["Doom Attack", ["doom", "doomadmin", "accusationratee", "jamaisdemasque", "bugmatrice"]], ["La Purge", ["coupmaitre", "sansbavure", "tirami", "unanimite", "egalite", "indecis", "rebond", "rejetee", "repetition", "desinfo", "coudeacoude", "razdemaree", "manipulation", "fauxdepart", "deuxiemechance", "boucliersauveur"]], ["La nuit", ["nuitblanche", "nuitrouge", "hecatombe", "doublefrappe", "tirgroupe", "blackout", "iahacker"]], ["Rôles des Internautes", ["codesource", "dmia", "murdefeu", "protectioninutile", "patch", "scriptkiddie", "bavure", "riposte", "parefeuavide", "ameslies", "lienrompu", "amourimpossible", "traque", "fantome", "maisonhantee", "dfdemasque", "maindefer", "clesecours", "identitesecrete", "bloque", "faille", "bugbounty", "fauxpositif", "accesrefuse", "antidote", "quarantaine", "factcheck", "confine", "analysecomplete", "banhammer", "sansdroit", "moderationstricte", "introuvable", "sousradars", "autopatch", "pareballes", "radar", "boitenoire", "binome", "derniersouffle", "vaccin", "taupe", "erreur404bis"]], ["Hackers", ["contagion", "agentdemasque", "contaminedemasque"]], ["Indépendants et Anomalies", ["honeypotrate", "chasseur", "surcharge", "elusacrifie", "formatage", "dementie", "pions", "duel", "tueuria", "rienneva", "patientzero", "chutelibre", "glitchdemasque", "vengeresse", "massacre", "retourflamme", "piegenocturne", "piegepublic", "idiotutile", "imposteur", "usurpation", "visagelisse", "fauxfrere", "cameleon", "lamedelombre"]], ["Sauvegarde et chaos", ["silence", "increvable", "ctrlz", "grandretour", "nouvelleidentite", "sacrificeinutile", "corruption", "chaos", "rebattage", "revenants", "echo", "catalogue", "logsperimes", "pasdeseconde", "fuitecompromettante", "redemption", "ping", "certifie", "mondeenvers", "doublepeine", "courtcircuit", "hommedumilieu", "outretombe", "modeavion", "pisteur", "hameconne", "pointrestauration", "armageddon", "enfer"]], ["Collection", ["explorateurs", "collectionneur", "centurion", "platine"]]];
+const GROUPES_SUCCES = [["Premiers pas", ["premiere", "habitues", "veterans", "accro", "seance", "grand", "tailles", "comble", "feuilleton", "simulation", "legende", "xxl"]], ["Dénouements", ["securise", "crashdown", "ia", "glitch", "honeypot", "elu", "mainmorte", "fake", "corrompuegagne", "collection", "eclair", "blitz", "marathon", "vivants", "sanspertes", "dernier", "derniercarre", "fantomes", "infiltre", "commando", "gardien", "reseaueteint", "destinslies", "extinction", "aube", "boutonrouge", "retourneant", "cimetiere", "nuitsansfin", "infoxvirale"]], ["Doom Attack", ["doom", "doomadmin", "accusationratee", "jamaisdemasque", "bugmatrice"]], ["La Purge", ["coupmaitre", "sansbavure", "tirami", "unanimite", "egalite", "indecis", "rebond", "rejetee", "repetition", "desinfo", "coudeacoude", "razdemaree", "manipulation", "fauxdepart", "deuxiemechance", "boucliersauveur"]], ["La nuit", ["nuitblanche", "nuitrouge", "hecatombe", "doublefrappe", "tirgroupe", "blackout", "iahacker"]], ["Rôles des Internautes", ["codesource", "dmia", "murdefeu", "protectioninutile", "patch", "scriptkiddie", "bavure", "riposte", "parefeuavide", "ameslies", "lienrompu", "amourimpossible", "traque", "fantome", "maisonhantee", "dfdemasque", "maindefer", "clesecours", "identitesecrete", "bloque", "faille", "bugbounty", "fauxpositif", "accesrefuse", "antidote", "quarantaine", "factcheck", "confine", "analysecomplete", "banhammer", "sansdroit", "moderationstricte", "introuvable", "sousradars", "autopatch", "pareballes", "radar", "boitenoire", "binome", "derniersouffle", "vaccin", "taupe", "erreur404bis"]], ["Hackers", ["mohicans", "ombres", "sansfaute", "demasquevivant", "contreattaque", "decapitation", "sacrifice", "sorcieres", "chevaltroie", "infiltration", "contagion", "agentdemasque", "contaminedemasque"]], ["Indépendants et Anomalies", ["honeypotrate", "chasseur", "surcharge", "elusacrifie", "formatage", "dementie", "pions", "duel", "tueuria", "rienneva", "patientzero", "chutelibre", "glitchdemasque", "vengeresse", "massacre", "retourflamme", "piegenocturne", "piegepublic", "idiotutile", "imposteur", "usurpation", "visagelisse", "fauxfrere", "cameleon", "lamedelombre"]], ["Sauvegarde et chaos", ["silence", "increvable", "ctrlz", "grandretour", "nouvelleidentite", "sacrificeinutile", "corruption", "chaos", "rebattage", "revenants", "echo", "catalogue", "logsperimes", "pasdeseconde", "fuitecompromettante", "redemption", "ping", "certifie", "mondeenvers", "doublepeine", "courtcircuit", "hommedumilieu", "outretombe", "modeavion", "pisteur", "hameconne", "pointrestauration", "armageddon", "enfer"]], ["Coups d'éclat", ["apocalypse", "ctrlaltsuppr", "domino", "skynet", "intouchable", "eradication", "remontada", "collateral", "bugdemarrage", "kamikaze", "usurpateur", "fauxprophete", "cloneinstable", "arroseur"]], ["Collection", ["explorateurs", "collectionneur", "centurion", "platine"]]];
 const META = ['collectionneur', 'centurion', 'platine'];   // succès qui comptent les autres
 const SUCCES = [
   ['premiere', 'Premier démarrage', 'Jouer une partie jusqu\'au bout.', 'utilisateur', P => P.length > 0],
@@ -5991,6 +6050,30 @@ const SUCCES = [
   ['pisteur', "Pisteur", "Un cookie traceur révèle le vote d'un joueur.", 'datamineur', P => P.some(p => (p.succes || []).includes('pisteur'))],
   ['hameconne', "Hameçonné", "Un message anonyme mensonger arrive dans une messagerie.", 'fakenewser', P => P.some(p => (p.succes || []).includes('hameconne'))],
   ['pointrestauration', "Point de restauration", "Un rollback recharge des pouvoirs à usage unique.", 'sauvegarde', P => P.some(p => (p.succes || []).includes('pointrestauration'))],
+  ['apocalypse', "Apocalypse", "La moitié du réseau tombe en une seule nuit (8 déconnexions au moins).", 'ia', P => P.some(p => (p.succes || []).includes('apocalypse'))],
+  ['ctrlaltsuppr', "Ctrl+Alt+Suppr", "La nuit, la Main morte, vraie ou volée, déconnecte d'un coup tous les Hackers encore connectés (4 au moins).", 'mainmorte', P => P.some(p => (p.succes || []).includes('ctrlaltsuppr'))],
+  ['domino', "Effet domino", "Une nuit, 6 déconnexions en chaîne, par au moins deux effets différents (Main morte, surcharge, chute du Glitch, P2P…).", 'glitch', P => P.some(p => (p.succes || []).includes('domino'))],
+  ['skynet', "Skynet", "L'IA Rebelle déconnecte 12 joueurs ou plus dans la partie.", 'ia', P => P.some(p => (p.succes || []).includes('skynet'))],
+  ['intouchable', "Intouchable", "Les voix contre l'IA sont écartées en silence lors de 3 Purges de la même partie.", 'ia', P => P.some(p => (p.succes || []).includes('intouchable'))],
+  ['eradication', "Éradication", "Les Internautes gagnent à 3 survivants ou moins, face à 10 Hackers ou plus au départ.", 'proxy', P => P.some(p => (p.succes || []).includes('eradication'))],
+  ['remontada', "Remontada", "Les Internautes gagnent après avoir été à égalité ou en infériorité numérique face aux Hackers.", 'proxy', P => P.some(p => (p.succes || []).includes('remontada'))],
+  ['collateral', "Dommage collatéral", "La surcharge de l'Élu emporte un Internaute… dont la chute relance la chaîne.", 'elu', P => P.some(p => (p.succes || []).includes('collateral'))],
+  ['bugdemarrage', "Bug au démarrage", "Une Anomalie est déconnectée dès la première nuit.", 'glitch', P => P.some(p => (p.succes || []).includes('bugdemarrage'))],
+  ['kamikaze', "Kamikaze numérique", "Le Deepfake porte le visage de la Main morte, tombe… et sa vengeance emporte quelqu'un.", 'deepfake', P => P.some(p => (p.succes || []).includes('kamikaze'))],
+  ['usurpateur', "Usurpateur", "Le Deepfake vole 3 identités dans la même partie.", 'deepfake', P => P.some(p => (p.succes || []).includes('usurpateur'))],
+  ['fauxprophete', "Faux prophète", "Le Deepfake porte le visage de l'Élu et sa surcharge déconnecte quelqu'un.", 'deepfake', P => P.some(p => (p.succes || []).includes('fauxprophete'))],
+  ['cloneinstable', "Clone instable", "Le Deepfake porte le visage du Glitch et sa chute emporte des infectés.", 'deepfake', P => P.some(p => (p.succes || []).includes('cloneinstable'))],
+  ['arroseur', "Arroseur arrosé", "Les Hackers déconnectent un Deepfake qui portait le visage d'un des leurs.", 'deepfake', P => P.some(p => (p.succes || []).includes('arroseur'))],
+  ['mohicans', "Le dernier des Mohicans", "Les Hackers gagnent avec un seul Hacker encore connecté.", 'hacker', P => P.some(p => (p.succes || []).includes('mohicans'))],
+  ['ombres', "Armée des ombres", "Les Hackers gagnent avec 8 Hackers ou plus encore connectés.", 'hacker', P => P.some(p => (p.succes || []).includes('ombres'))],
+  ['sansfaute', "Sans faute", "Les Hackers gagnent sans qu'aucune attaque n'échoue, sur 4 nuits au moins.", 'hacker', P => P.some(p => (p.succes || []).includes('sansfaute'))],
+  ['demasquevivant', "Démasqué mais vivant", "Un Hacker sondé par le Data-Mineur est encore connecté quand les Hackers gagnent.", 'hacker', P => P.some(p => (p.succes || []).includes('demasquevivant'))],
+  ['contreattaque', "Contre-attaque", "La nuit qui suit une sonde révélant un Hacker, les Hackers déconnectent le Data-Mineur.", 'hacker', P => P.some(p => (p.succes || []).includes('contreattaque'))],
+  ['decapitation', "Décapitation", "Les Hackers déconnectent le Data-Mineur, le Proxy et le Cypher dans la même partie.", 'hacker', P => P.some(p => (p.succes || []).includes('decapitation'))],
+  ['sacrifice', "Sacrifice calculé", "Un Hacker est purgé avec les voix de 3 autres Hackers… et les Hackers gagnent quand même.", 'hacker', P => P.some(p => (p.succes || []).includes('sacrifice'))],
+  ['sorcieres', "Chasse aux sorcières", "Le Data-Mineur ou le Proxy est purgé, tous les Hackers votants ayant voté contre lui.", 'hacker', P => P.some(p => (p.succes || []).includes('sorcieres'))],
+  ['chevaltroie', "Cheval de Troie", "Un joueur contaminé est relié en P2P à un Internaute.", 'agent', P => P.some(p => (p.succes || []).includes('chevaltroie'))],
+  ['infiltration', "Infiltration totale", "L'Agent contamine 3 joueurs ou plus, tous encore connectés quand les Hackers gagnent.", 'agent', P => P.some(p => (p.succes || []).includes('infiltration'))],
   ['armageddon', "Armageddon", "Une seconde Main morte s'éveille sur le réseau.", 'mainmorte', P => P.some(p => (p.succes || []).includes('armageddon'))],
   ['enfer', "Bienvenue en enfer", "Deux Mains mortes encore connectées à la fin de la partie.", 'mainmorte', P => P.some(p => (p.succes || []).includes('enfer'))],
   ['catalogue', 'Catalogue du chaos', `Voir les ${PHENOMENES.length} phénomènes de la Sauvegarde corrompue (sur toutes les parties).`, 'sauvegarde', P => PHENOMENES.every(t => P.some(p => (p.phenomenes || []).includes(t)))],
