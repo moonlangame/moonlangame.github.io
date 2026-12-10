@@ -37,6 +37,14 @@ Puis une nouvelle nuit commence.
 
 Un joueur déconnecté ne parle plus, ne vote plus et ne révèle rien. Juste après, il remplit son **dernier log** sur sa tablette (qui il soupçonne, en qui il a confiance, un mot-indice) : l'Expert forensique pourra peut-être le lire. Ensuite, il passe en **mode fantôme** et suit la partie en silence. Certaines nuits, au hasard, le terminal d'un fantôme **grésille** : il peut glisser un nom et un mot dans le réseau. Si l'Expert forensique est encore connecté, il reçoit ce log fantôme en entier ; sinon, il remonte le matin sur l'écran de la salle, en morceaux et sans signature.
 
+Selon les réglages de l'Admin réseau, les déconnectés ont aussi d'autres moyens de peser sur la partie, **tant que l'Expert forensique est en ligne** (c'est lui qui fait parler les morts) :
+
+- **Épitaphe** : avant de tomber, chaque joueur choisit sur sa carte une dernière phrase parmi une liste. Elle s'affiche au tableau à sa déconnexion.
+- **Hantise** : chaque nuit, chaque déconnecté hante un joueur encore connecté. Le matin, le tableau affiche qui est suivi par combien de fantômes. Vérité ou bluff : aux vivants d'en juger.
+- **Jury d'outre-tombe** : pendant la Purge, les déconnectés votent eux aussi sur leur tablette. Si la majorité d'entre eux (3 déconnectés au moins) vise le même joueur, celui-ci reçoit **une voix de plus**. Une seule fois par partie.
+
+Si l'Expert forensique est déconnecté (ou absent de la partie), les morts se taisent : plus de hantise ni de jury, et les épitaphes n'arrivent plus qu'en morceaux.
+
 ## Les rôles
 
 Chaque rôle a une carte et un pouvoir. Le **Codex** les présente tous : touche une carte pour lire sa règle complète.

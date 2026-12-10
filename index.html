@@ -149,6 +149,9 @@ input[type=number]{width:68px}
 .fiche-carte{font-style:italic;color:#C9D6E8}
 .fiche li{margin-bottom:6px;line-height:1.45}
 
+.jc-epi{margin-top:12px;width:100%}.jc-epi-b{width:100%;padding:10px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:transparent;color:#8FA0B6;font:inherit;font-size:14px;text-align:left}
+.jc-epi-b i{color:#C9D2DE}.jc-epi-a{font-size:13px;color:#8FA0B6;margin:8px 0}.jc-epi-l{display:flex;flex-direction:column;gap:6px}
+.jc-epi-l button{padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#C9D2DE;font:inherit;font-size:14px;text-align:left}.jc-epi-l button.on{border-color:#C9A0FF;color:#fff;background:rgba(201,160,255,.12)}
 .jc-logs{position:relative;overflow:hidden;margin-top:14px;width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:transparent;color:#8FA0B6;font:inherit;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none}
 .jc-logs i{position:absolute;inset:0;width:0;background:rgba(111,224,168,.18)}
 .jc-logs.charge i{width:100%;transition:width 2s linear}
@@ -1275,6 +1278,9 @@ body.vue-tab{background:#070B14}
 .tj-pastilles{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .tj-pastilles i{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:#FF5A66;color:#1A0306}
 .tj-pastilles i.moi{background:#3FA2FF;color:#04101F}
+.c-epi{margin-top:6px;font-style:italic;color:#C9D2DE;opacity:.9;font-size:.95em}
+.c-hantise{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border:1px solid rgba(201,160,255,.4);border-radius:12px;background:rgba(201,160,255,.07);color:#E6DAFF;font-size:20px}
+.c-hantise b{color:#C9A0FF;letter-spacing:.12em;margin-right:6px}.c-hantise i{font-style:normal}
 .c-mort-elu{margin-top:8px;font-size:18px;font-weight:700;color:#F4B740;text-shadow:0 0 12px rgba(244,183,64,.5)}
 
 /* ---- pas de défilement sur tablette / téléphone : tout tient dans l'écran ---- */
@@ -1354,9 +1360,9 @@ body.vue-tab{background:#070B14}
 @supports (width:1cqw){ .jc-face-txt{padding:3.4cqw 4.4cqw;gap:1cqw} .jc-camp{font-size:3.2cqw} .jc-nom{font-size:8.2cqw} .jc-face-txt p{font-size:4.1cqw;margin-top:1cqw} .jc-tampon{font-size:7cqw} }
 
 /* mode fantôme : terminal qui grésille la nuit */
-.tf{position:relative;height:100vh;height:100dvh;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 40%,#1A0D2E 0,#050208 70%);color:#E9DCFF}
+.tf{position:relative;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 40%,#1A0D2E 0,#050208 70%);color:#E9DCFF}
 .tf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(201,160,255,.06) 0 2px,transparent 2px 4px);animation:tm-scan 5s linear infinite;pointer-events:none}
-.tf-boite{position:relative;width:min(620px,100%);max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,14px);padding:clamp(16px,3vh,30px);border:1px solid #8A6BC0;border-radius:16px;background:rgba(10,4,18,.92);box-shadow:0 0 40px rgba(201,160,255,.25);text-align:center}
+.tf-boite{position:relative;margin:auto 0;flex-shrink:0;width:min(620px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,14px);padding:clamp(16px,3vh,30px);border:1px solid #8A6BC0;border-radius:16px;background:rgba(10,4,18,.92);box-shadow:0 0 40px rgba(201,160,255,.25);text-align:center}
 .tf-boite.large{width:min(780px,100%)}
 .tf-boite p{margin:0;font-size:clamp(14px,2.2vh,18px);line-height:1.45;color:#CDBBEB}
 .tf-cap{font-family:var(--mono);font-size:clamp(12px,1.8vh,15px);letter-spacing:3px;color:#C9A0FF;animation:clig 1s steps(1) infinite}
@@ -1379,10 +1385,10 @@ body.vue-tab{background:#070B14}
   .tj-corps .tj-go,.tj-corps .tj-log-nav{position:sticky;bottom:0;z-index:2;box-shadow:0 -14px 18px 4px #070B14}
   .tj-corps .tj-go:not(.bas),.tj-corps .tj-log-nav:not(.bas){margin-top:4px}
   .tf{padding:12px;align-items:stretch}
-  .tf-boite,.tf-boite.large{max-height:100%;padding:16px 14px;gap:10px;overflow:hidden}
+  .tf-boite,.tf-boite.large{padding:16px 14px;gap:10px}
   .tf-titre{font-size:clamp(24px,8vw,38px);letter-spacing:2px;text-align:center;white-space:nowrap}
   .tf-boite p{font-size:15px}.tf-etape{font-size:16px}
-  .tf .tj-grille{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;align-content:start;padding-bottom:4px}
+  .tf .tj-grille{align-content:start;padding-bottom:4px}   /* D151 : c'est l'écran entier qui défile (la grille ne défilait pas au doigt) */
 }
 .tj-go:disabled{opacity:1}
 .tl-salle{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.tl-salle input{width:200px;min-height:52px;border-radius:12px;border:1px solid #2A3B5C;background:#0D1524;color:#E6EEF9;font-size:24px;font-weight:700;letter-spacing:6px;text-align:center;text-transform:uppercase}.tl-salle input::placeholder{letter-spacing:4px;font-size:18px;color:#5A6B85}.tl-salle .btn{min-height:52px;padding:0 22px;font-size:18px}
@@ -1668,7 +1674,7 @@ body.fluide .c-url{word-break:break-all;font-size:13px}
 <div id="app"></div>
 <script>
 'use strict';
-const BUILD = '27c1f0ee';
+const BUILD = 'b30f4050';
 // MoonLAN — moteur de règles (v0.1)
 // Pur JavaScript, sans dépendance : utilisable tel quel dans l'appli (navigateur) et dans la simulation (Node).
 // Les décisions des joueurs arrivent de l'extérieur (tablettes ou joueurs simulés) via l'objet `ask`.
@@ -2087,7 +2093,11 @@ function resoudreNuit(g, a, ask) {
     const niveau = Math.min(5, ++g.moniteur.trames); g.moniteur.sniffs++;
     if (niveau >= 2) g.hackersTrace++;
     const H = vivants(g).filter(p => p.camp === 'H'), lie = vivants(g).find(p => p.partenaire != null && P(g, p.partenaire) && P(g, p.partenaire).vivant && p.id < p.partenaire);
-    infos[mon.id] = { ...(infos[mon.id] || {}), trame: { niveau, nH: H.length, cible: niveau >= 2 ? cibleH : null, lien: niveau >= 3 && lie ? [lie.id, lie.partenaire] : null, hacker: niveau >= 4 && H.length ? R.pick(H.filter(p => p.id !== mon.id)).id : null } };
+    // D148 : écho de vote (dernière Purge) et ping de camp
+    const dj = [...g.historique].reverse().find(h => h.type === 'jour');
+    let echo = null; if (niveau >= 2 && dj) { const t = {}; Object.entries(dj.votes || {}).forEach(([v, c]) => { const pv = P(g, +v); if (pv && pv.camp === 'H') t[c] = (t[c] || 0) + 1; }); echo = Math.max(0, ...Object.values(t)); }
+    let ping = null; if (niveau >= 3) { const V2 = R.shuffle(vivants(g).filter(p => p.id !== mon.id)).slice(0, 2); if (V2.length === 2) ping = [V2[0].id, V2[1].id, V2[0].camp === V2[1].camp]; }
+    infos[mon.id] = { ...(infos[mon.id] || {}), trame: { echo, ping, niveau, nH: H.length, cible: niveau >= 2 ? cibleH : null, lien: niveau >= 3 && lie ? [lie.id, lie.partenaire] : null, hacker: niveau >= 4 && H.length ? R.pick(H.filter(p => p.id !== mon.id)).id : null } };
   }
   // 12. Forensique : dernier log d'un déconnecté (D13) — l'info est gérée par l'appli
   // 13. Panne réseau (D27) — action de l'animateur
@@ -2122,6 +2132,19 @@ function resoudreNuit(g, a, ask) {
   g.stats.mortsParEvenement.push(g._evt.length);
   const morts = g._evt; g._evt = null; g._protege = null; g._protegeDf = null;
   verifierVictoire(g, 'nuit');
+  // D148 : écoute ciblée du Moniteur (choisie le jour, lue au matin) — il n'agit jamais la nuit
+  if (g.ecoute) { const ec = g.ecoute, m = P(g, ec.par), x = P(g, ec.cible); g.ecoute = null;
+    if (m && m.vivant && !m.discredite && roleJoue(m) === 'moniteur' && x && x.id !== m.id) {
+      const parX = h => h.par === x.id || (Array.isArray(h.par) && h.par.includes(x.id));
+      const emis = [...new Set(H.actions.filter(parX).flatMap(h => h.cibles).filter(id => id !== x.id))];
+      const recues = H.actions.filter(h => !parX(h) && h.cibles.includes(x.id));
+      const ATT = h => ['hackers', 'ia', 'narrateur'].includes(h.r) || (h.r === 'deepfake' && ['kill', 'ia'].includes(h.action)) || (h.r === 'admin' && h.script);
+      const att = recues.filter(ATT).length;
+      g.moniteur.ecoutes = (g.moniteur.ecoutes || 0) + 1; g.hackersTrace++;   // il laisse des traces partout
+      log(g, 'ecoute', { par: m.id, id: x.id });
+      infos[m.id] = { ...(infos[m.id] || {}), ecoute: { cible: x.id, emis, recues: recues.length, bloquees: x.vivant ? att : Math.max(0, att - 1) } };
+      infos[x.id] = { ...(infos[x.id] || {}), ecoute_detectee: true };
+    } }
   return { morts, infos, erreur404, contamination };
 }
 
@@ -2247,7 +2270,7 @@ function purge(g, votes, ask) {
   const fn = vivants(g).find(p => p.role === 'fakenewser');
   const nettoyer = v => Object.fromEntries(Object.entries(v).filter(([vo, c]) => {
     const pv = P(g, +vo), pc = P(g, +c);
-    if (!(pv.vivant || modJ.fantome === +vo) || !pc || !pc.vivant) return false;   // D141 : vote fantôme
+    if (!(pv.vivant || modJ.fantome === +vo || (g.jury && g.jury.jour === g.jour && g.jury.voteur === +vo)) || !pc || !pc.vivant) return false;   // D141 : vote fantôme ; D148 : jury d'outre-tombe
     if (avionId != null && +vo === avionId) return false;              // D141 : mode avion
     if (pv.pion && fn && +c === fn.id) return false;                  // D22 : vote contre le Fake Newser bloqué
     if (pv.discredite && !fn) return false;                            // D114 : discrédité par une infox → plus aucun droit de vote, même après la chute du Fake Newser
@@ -2423,11 +2446,11 @@ const FICHES = {
   p2p: { origine: 'Cupidon', carte: "Nuit 1 : lie deux joueurs (toi compris si tu veux). Si l'un tombe, l'autre aussi. S'ils survivent ensemble, ils gagnent.",
     regles: ["À la Purge, les deux joueurs liés ne peuvent pas voter l'un contre l'autre.", "La première nuit, tu lies deux joueurs.", "Chacun apprend le nom de son partenaire, mais pas son rôle.", "Liés du même camp : ils restent dans leur camp, avec un bonus s'ils sont tous les deux encore en ligne à la fin (victoire personnelle).", "Liés de camps opposés (un Hacker et un Internaute) : ils jouent pour eux deux. Aucun camp ne peut gagner tant qu'ils sont en ligne ; ils gagnent s'ils sont les deux derniers (fin « Destins liés »).", "La liaison est absolue : même l'IA Rebelle tombe si son partenaire est déconnecté."] },
   moniteur: { origine: 'Petite fille', carte: "Chaque matin, tu reçois une transmission interceptée, brouillée. Elle s'éclaircit nuit après nuit et en révèle de plus en plus.",
-    regles: ["Tu n'agis pas la nuit et tu n'es jamais appelé : personne ne peut te repérer.", "La transmission est toujours vraie, mais brouillée : presque illisible au début, de plus en plus claire ensuite.", "Elle en dit de plus en plus : le nombre de Hackers, puis leur cible, puis une liaison P2P, puis le pseudo d'un Hacker.", "Dès ta 2e interception, les Hackers reçoivent eux aussi une trace brouillée qui se précise en 3 nuits : une intrusion, puis ton initiale, puis 3 suspects dont toi."] },
+    regles: ["Tu n'agis pas la nuit et tu n'es jamais appelé.", "La transmission est toujours vraie, mais brouillée : presque illisible au début, de plus en plus claire ensuite.", "Elle en dit de plus en plus : le nombre de Hackers, puis leur cible et un écho de leurs votes à la dernière Purge, puis une liaison P2P et un ping entre deux joueurs (même camp ou non), puis le pseudo d'un Hacker.", "Écoute ciblée : pendant le diagnostic, tu peux choisir un nœud à écouter la nuit suivante. Au matin, tu sais (lisible à 80 % au moins) vers qui il a émis une requête et combien il en a reçu, dont les attaques bloquées. Jamais son rôle.", "Dès ta 2e interception, les Hackers reçoivent eux aussi une trace brouillée qui se précise en 3 nuits : une intrusion, puis ton initiale, puis 3 suspects dont toi.", "Chaque écoute ciblée laisse une trace de plus : la cible reçoit une alerte (aussi brouillée que la trace des Hackers), et les Hackers découvrent une lettre de plus de ton pseudo."] },
   repeteur: { origine: 'Juge bègue', carte: "Une fois par partie, pendant la Purge, annule le vote et oblige tout le monde à revoter.",
     regles: ["Une seule fois dans la partie, tant que le vote n'est pas clos.", "Tu n'es jamais appelé la nuit : ta tablette affiche un bouton secret « Interrompre la requête » pendant la Purge.", "L'écran annonce : « Le réseau a subi une interruption. La requête de vote doit être relancée. »"] },
   forensique: { origine: 'Nécromancien', carte: "Chaque nuit, analyse le terminal d'un joueur déconnecté : tu récupères un indice.",
-    regles: ["À partir de la nuit 2, tu choisis un joueur déconnecté.", "Tu reçois son « dernier log » (qui il soupçonnait, en qui il avait confiance, un mot-indice) et la cause de sa déconnexion."] },
+    regles: ["À partir de la nuit 2, tu choisis un joueur déconnecté.", "Tu reçois son « dernier log » (qui il soupçonnait, en qui il avait confiance, un mot-indice) et la cause de sa déconnexion.", "Tant que tu es en ligne, les déconnectés gardent la parole : logs fantômes lisibles, hantise, jury d'outre-tombe, épitaphes. Si tu tombes, les morts se taisent."] },
   ancien: { origine: "Chevalier à l'épée rouillée", carte: "Si tu tombes, quelle qu'en soit la cause, un Hacker plante aussitôt avec toi. Ni Proxy ni Patch ne peuvent te sauver.",
     regles: ["Si tu tombes (Hackers, Purge, IA, Script, effet en chaîne…), un Hacker tiré au sort plante le jour même : la même nuit si tu tombes la nuit (un joueur contaminé cette nuit-là peut être tiré), sur-le-champ si tu tombes à la Purge.", "Le Proxy et le Patch ne peuvent pas te protéger.", "Si l'Agent te contamine au lieu de te faire tomber, tu deviens Hacker et rien ne plante."] },
   cypher: { origine: 'Rôle original', carte: "Chaque nuit, chiffre un joueur : s'il est déconnecté, son rôle reste secret. Si c'est l'IA ou le Glitch, son pouvoir est bloqué cette nuit.",
@@ -2498,7 +2521,7 @@ const DOSSIERS = {
   admin: [null, 'Une fois : sauver la cible des Hackers. Une fois : déconnecter un joueur.', "Chaque outil ne sert qu'une fois dans la partie."],
   parefeu: [null, 'Si tu tombes, tu emportes un joueur de ton choix.', "Ta riposte se joue tout de suite, sur ta tablette."],
   p2p: [null, "Nuit 1 : lie deux joueurs. Si l'un tombe, l'autre aussi.", "Un Hacker lié à un Internaute ? Ils jouent pour eux deux et doivent être les deux derniers."],
-  moniteur: [null, "Chaque matin, une transmission interceptée arrive dans ta messagerie : brouillée au début, de plus en plus claire.", "Elle révèle peu à peu le nombre de Hackers, leur cible… puis le pseudo d'un Hacker."],
+  moniteur: [null, "Chaque matin, une transmission interceptée arrive dans ta messagerie, brouillée au début puis de plus en plus claire. Pendant le diagnostic, tu peux aussi choisir un nœud à écouter la nuit suivante.", "La trame révèle peu à peu le nombre de Hackers, leur cible, une liaison, un écho de leurs votes, un ping entre deux joueurs… puis le pseudo d'un Hacker. L'écoute te dit vers qui ton nœud a émis et combien de requêtes il a reçues (jamais son rôle). Mais tu laisses des traces : la cible peut détecter l'écoute, et chaque écoute livre aux Hackers une lettre de plus de ton pseudo."],
   repeteur: [null, 'Une fois, pendant la Purge : annule le vote, tout le monde revote.', "Le bouton secret apparaît sur ta tablette pendant le vote."],
   forensique: [null, "Chaque nuit, fouille le terminal d'un joueur déconnecté.", "Tu lis son dernier log : qui il soupçonnait, en qui il avait confiance."],
   ancien: [null, 'Si tu tombes, un Hacker tombe avec toi.', "Ni le Proxy ni le Patch ne peuvent te sauver."],
@@ -2543,6 +2566,8 @@ const SCRIPT = {
   purge: "Le Diagnostic est terminé. Lancement de la Purge : désignez le nœud à déconnecter.",
   repeteur: "Le réseau a subi une interruption. La requête de vote doit être relancée.",
 };
+// D148 : épitaphes (formules fixes, pas de texte libre)
+const EPITAPHES = ["J'aurais dû faire la mise à jour.", 'Ctrl+Z… Ctrl+Z… Ctrl+Z…', 'Je reviendrai… après redémarrage.', "C'était pas moi !", 'Je vous avais prévenus.', 'Mot de passe : 123456. Évidemment.', 'Connexion perdue. Moral aussi.', 'Vengez-moi !', 'Ne faites confiance à personne.', "J'ai cliqué sur le lien…", 'Pas de sauvegarde, pas de pitié.', '404 : vie introuvable.', 'Bien joué… pour cette fois.', 'Je hanterai vos tablettes.', 'GG.', 'Erreur 418 : je suis une théière.'];
 const MOTS_LOG = ['Hacker', 'Anomalie', 'Menteur', 'Silencieux', 'Piège', 'Confiance', 'Bluff', 'Contaminé'];
 const CAUSES = { hackers: 'attaque nocturne', ia: 'attaque nocturne', script: 'commande d\'exclusion', purge: 'Purge', elu: 'signal pur', p2p: 'liaison P2P rompue', parefeu: 'riposte du Pare-feu', mainmorte: 'Main morte', surcharge: 'surcharge post-mortem', chute: 'chute du Glitch', pentest: 'test d\'intrusion', pentest_rate: 'test d\'intrusion raté', deepfake: 'attaque nocturne', ancien: 'plantage (Ancien Système)', panne: 'cause inconnue' };
 
@@ -2699,7 +2724,7 @@ function texteEvt(gg, e) {
     pentest: () => ({ reussi: `Test d'intrusion réussi sur ${nm(e.id)}`, rate: `Test d'intrusion raté sur ${nm(e.id)} : le Pentesteur tombe`, proxy: `Test d'intrusion sur ${nm(e.id)} bloqué par le Proxy`, insensible: `Test d'intrusion sur ${nm(e.id)} sans effet` })[e.issue], erreur404: () => 'Erreur 404 : attaque des Hackers sans effet',
     attaque_echouee: () => e.raison === 'proxy_agent' ? 'Contamination bloquée par le Proxy' : e.raison === 'contamination_impossible' ? 'Contamination impossible sur cette cible' : `Attaque des Hackers échouée (${{ proxy: 'Proxy', patch: 'Patch', ia: 'cible IA', erreur404: 'Erreur 404' }[e.raison] || e.raison})`, cadenas: () => `Cadenas sacré transmis à ${nm(e.id)}`,
     repeteur: () => 'Le Répéteur relance le vote', echo: () => 'Écho corrompu : le vote est annulé', requete_rejetee: () => `Requête rejetée (Bouclier) : ${nm(e.id)}`, vote_inverse: () => `Vote inversé : ${nm(e.id)} (${e.voix} voix, le moins visé) est désigné`, fork: () => `Fork : ${nm(e.id)}, 2e plus visé, tombe aussi`, interception: () => `Interception : les votes de ${(e.ids || []).map(nm).join(' et ')} ont été échangés en secret`,
-    rebond_ia: () => `Purge : ${e.voix} voix sur l'IA (${nm(e.id)}) écartées en silence, le 2e choix est purgé`, vote_rebondit: () => `Le vote rebondit sur l'IA (${nm(e.id)})`, egalite_personne: () => 'Égalité : personne n\'est déconnecté', court_circuit: () => `Court-circuit : toutes les voix sur ${nm(e.id)}, le vote inversé grille, personne n'est déconnecté`,
+    rebond_ia: () => `Purge : ${e.voix} voix sur l'IA (${nm(e.id)}) écartées en silence, le 2e choix est purgé`, vote_rebondit: () => `Le vote rebondit sur l'IA (${nm(e.id)})`, ecoute: () => `Écoute ciblée : ${nm(e.par)} écoute le nœud de ${nm(e.id)}`, jury: () => `Jury d'outre-tombe : ${e.n} déconnectés ajoutent une voix contre ${nm(e.id)}`, egalite_personne: () => 'Égalité : personne n\'est déconnecté', court_circuit: () => `Court-circuit : toutes les voix sur ${nm(e.id)}, le vote inversé grille, personne n'est déconnecté`,
     victoire_honeypot: () => `Piège parfait : le Honeypot ${nm(e.id)} gagne`, fin: () => `FIN : ${VAINQUEURS[e.vainqueur] || e.vainqueur}`, riposte_annulee: () => `Riposte de ${nm(e.id)} annulée`,
     accusation_rejetee: () => 'Accusation du narrateur rejetée', accusation: () => kl('Les joueurs accusent le narrateur', 'La classe accuse le narrateur'),
   }[e.type];
@@ -3099,11 +3124,18 @@ const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 function creerLien(salle, moi, onMsg) {
   const L = {
     salle, moi, inst: rid(), ws: null, bc: null, wsOk: false, url: urlRelais(), vus: new Set(), vusOrdre: [], ferme: false,
+    file: [], dernier: Date.now(),
     envoyer(m) {
       m.de = moi; m.inst = L.inst; m.mid = m.mid || rid();
       try { L.bc && L.bc.postMessage(m); } catch (e) { }
-      try { if (L.ws && L.ws.readyState === 1) L.ws.send(JSON.stringify(m)); } catch (e) { }
+      let parti = false;
+      try { if (L.ws && L.ws.readyState === 1) { L.ws.send(JSON.stringify(m)); parti = true; } } catch (e) { }
+      if (!parti && L.url && m.t === 'act') { L.file.push(m); if (L.file.length > 30) L.file.shift(); }   // D150 : action gardée et renvoyée à la reconnexion
     },
+    // D150 : relance immédiate (réveil de l'écran, retour du Wi-Fi, connexion zombie)
+    relancer() { if (!L.url || L.ferme) return; const w = L.ws; L.ws = null; L.wsOk = false;
+      if (w) { w.onclose = w.onmessage = w.onerror = null; try { w.close(); } catch (e) { } }
+      clearTimeout(L.tRe); L.connecter(); },
     recevoir(m) {
       // deux appareils peuvent porter le même identifiant (deux télécommandes) : seul « mj-main » passe entre eux
       if (!m || (m.de === moi && (m.inst === L.inst || m.t !== 'mj-main'))) return;
@@ -3114,12 +3146,15 @@ function creerLien(salle, moi, onMsg) {
     connecter() {
       if (!L.url || L.ferme) return;
       try {
+        if (L.ws && L.ws.readyState <= 1) return;   // déjà en cours
         const ws = new WebSocket(L.url.replace(/\/$/, '') + '/?salle=' + encodeURIComponent(salle) + '&id=' + encodeURIComponent(moi));
         L.ws = ws;
-        ws.onopen = () => { L.wsOk = true; onMsg({ t: '_reseau', ok: true }); };
-        ws.onclose = () => { L.wsOk = false; onMsg({ t: '_reseau', ok: false }); if (!L.ferme) setTimeout(L.connecter, 2500); };
+        ws.onopen = () => { if (L.ws !== ws) return; L.wsOk = true; L.essais = 0; L.dernier = Date.now(); onMsg({ t: '_reseau', ok: true });
+          const f = L.file.splice(0); f.forEach(m => { try { ws.send(JSON.stringify(m)); } catch (e) { } }); };
+        ws.onclose = () => { if (L.ws !== ws) return; L.wsOk = false; onMsg({ t: '_reseau', ok: false }); L.ws = null;
+          if (!L.ferme) { L.essais = (L.essais || 0) + 1; clearTimeout(L.tRe); L.tRe = setTimeout(L.connecter, Math.min(4000, 500 * L.essais)); } };
         ws.onerror = () => { };
-        ws.onmessage = e => { try { L.recevoir(JSON.parse(e.data)); } catch (_) { } };
+        ws.onmessage = e => { L.dernier = Date.now(); try { L.recevoir(JSON.parse(e.data)); } catch (_) { } };
       } catch (e) { L.ws = null; }
     },
     fermer() { L.ferme = true; try { L.bc && L.bc.close(); } catch (e) { } try { L.ws && L.ws.close(); } catch (e) { } },
@@ -3127,6 +3162,9 @@ function creerLien(salle, moi, onMsg) {
   L.bc = canal(salle);
   if (L.bc) L.bc.onmessage = e => L.recevoir(e.data);
   L.connecter();
+  // D150 : une tablette qui se rendort ou change de Wi-Fi garde parfois une connexion « zombie » : on relance dès qu'elle revient
+  const reveil = () => { if (document.hidden || L.ferme || !L.url) return; if (!L.wsOk || Date.now() - L.dernier > 12000) L.relancer(); };
+  document.addEventListener('visibilitychange', reveil); addEventListener('online', () => L.relancer()); addEventListener('pageshow', reveil); addEventListener('focus', reveil);
   // réveil du relais gratuit (Render s'endort) : une simple requête HTTP
   if (L.url) { try { fetch(L.url.replace(/^ws/, 'http'), { mode: 'no-cors' }).catch(() => { }); } catch (e) { } }
   return L;
@@ -3184,6 +3222,14 @@ Puis une nouvelle nuit commence.
 ## Être déconnecté
 
 Un joueur déconnecté ne parle plus, ne vote plus et ne révèle rien. Juste après, il remplit son **dernier log** sur sa tablette (qui il soupçonne, en qui il a confiance, un mot-indice) : l'Expert forensique pourra peut-être le lire. Ensuite, il passe en **mode fantôme** et suit la partie en silence. Certaines nuits, au hasard, le terminal d'un fantôme **grésille** : il peut glisser un nom et un mot dans le réseau. Si l'Expert forensique est encore connecté, il reçoit ce log fantôme en entier ; sinon, il remonte le matin sur l'écran de la salle, en morceaux et sans signature.
+
+Selon les réglages de l'Admin réseau, les déconnectés ont aussi d'autres moyens de peser sur la partie, **tant que l'Expert forensique est en ligne** (c'est lui qui fait parler les morts) :
+
+- **Épitaphe** : avant de tomber, chaque joueur choisit sur sa carte une dernière phrase parmi une liste. Elle s'affiche au tableau à sa déconnexion.
+- **Hantise** : chaque nuit, chaque déconnecté hante un joueur encore connecté. Le matin, le tableau affiche qui est suivi par combien de fantômes. Vérité ou bluff : aux vivants d'en juger.
+- **Jury d'outre-tombe** : pendant la Purge, les déconnectés votent eux aussi sur leur tablette. Si la majorité d'entre eux (3 déconnectés au moins) vise le même joueur, celui-ci reçoit **une voix de plus**. Une seule fois par partie.
+
+Si l'Expert forensique est déconnecté (ou absent de la partie), les morts se taisent : plus de hantise ni de jury, et les épitaphes n'arrivent plus qu'en morceaux.
 
 ## Les rôles
 
@@ -3590,7 +3636,7 @@ const dureePurge = () => Math.max(15, +(S && S.cfg && S.cfg.purge) || DUREES.pur
 function etatInitial(salle) {
   return {
     salle: salle || codeSalle(), phase: 'config', onglet: 'tableau', masque: true,
-    cfg: { nomsTexte: '', nb: 24, bots: 0, avanceAuto: true, vitesse: 'normale', compoPublique: true, revelerRoles: true, rapide: false, doom: false, brouillage: true, diag: 3, appel: 20, purge: 45, musique: true, effets: true, volume: 80, volMusique: 55 },
+    cfg: { nomsTexte: '', nb: 24, bots: 0, avanceAuto: true, vitesse: 'normale', compoPublique: true, revelerRoles: true, rapide: false, doom: false, brouillage: true, hantise: true, epitaphe: true, jury: true, diag: 3, appel: 20, purge: 45, musique: true, effets: true, volume: 80, volMusique: 55 },
     auto: false, botIds: [], tablettes: {}, pidDe: {}, tidDe: {}, prives: {},
     compo: composer(24, {}), compoAuto: true,
     nuit: null, matin: null, purge: null, riposte: null, timer: null, annonce: null, logs: {}, decouvertes: [],
@@ -3757,7 +3803,7 @@ function distribuer() {
   const roles = rolesReels(S.compo, S.cfg.doom);
   const seed = Math.floor(Math.random() * 2 ** 31);
   g = nouvellePartie(roles, { seed, noms, revelerRoles: S.cfg.revelerRoles, compoPublique: S.cfg.compoPublique, doom: S.cfg.doom });
-  S.phase = 'distribution'; S.logs = {}; S.decouvertes = []; S.fin = null; S.timer = null; S.fantomesCaptes = []; S.repriseSeance = false; S.dfDemasque = false; S.alertes = {}; S.privesLus = {}; S.reveilVu = {}; S.dossiersLus = {}; S.alerteIA = false; S.traceSuspects = null; S.idPartie = rid();
+  S.phase = 'distribution'; S.epitaphes = {}; S.juryUtilise = false; S.hantesMatin = null; S.logs = {}; S.decouvertes = []; S.fin = null; S.timer = null; S.fantomesCaptes = []; S.repriseSeance = false; S.dfDemasque = false; S.alertes = {}; S.privesLus = {}; S.reveilVu = {}; S.dossiersLus = {}; S.alerteIA = false; S.traceSuspects = null; S.idPartie = rid();
   const nh = noms.length - (S.cfg.bots || 0); S.botIds = g.players.filter(p => p.id >= nh).map(p => p.id); B = null; botsB();
   S.pidDe = {}; S.tidDe = {}; S.prives = {}; S.cadenas = null;
   tabletsActives().forEach(([tid], i) => { S.pidDe[tid] = i; S.tidDe[i] = tid; });
@@ -3884,12 +3930,22 @@ function resoudre() {
   if (mon && res.infos[mon.id] && res.infos[mon.id].trame) {
     const t = res.infos[mon.id].trame, clair = texteTrame(t), trc = texteTrace(mon);
     msg.push(['Moniteur', `Transmission pour ${mon.nom} (lisible à ${Math.round(CLARTE_TRAME[t.niveau] * 100)} %) : ${clair.join(' · ')}`]);
-    const nTr = g.hackersTrace;   // la trace ne progresse que sur 3 paliers : ensuite, plus rien de nouveau pour les Hackers
-    if (t.niveau >= 2 && nTr <= 3) msg.push(['Trace Hackers', `(lisible à ${Math.round(CLARTE_TRACE[nTr] * 100)} %) ${trc.join(' · ')}`]);
+    const nTr = Math.min(3, g.hackersTrace);   // la trace ne progresse que sur 3 paliers : ensuite, plus rien de nouveau pour les Hackers
+    if ((t.niveau >= 2 && nTr <= 3) || res.infos[mon.id].ecoute) msg.push(['Trace Hackers', `(lisible à ${Math.round(CLARTE_TRACE[nTr] * 100)} %) ${trc.join(' · ')}`]);
     prive(mon.id, '▚ ' + brouillerTrame(['TRANSMISSION INTERCEPTÉE'], Math.min(1, CLARTE_TRAME[t.niveau] + .08))[0] + '\n' + brouillerTrame(clair, CLARTE_TRAME[t.niveau]).join('\n'), 'moniteur');   // le titre aussi s'éclaircit
-    if (t.niveau >= 2 && nTr <= 3) { const txt = '▚ ' + brouillerTrame(['INTRUSION DANS LE RÉSEAU'], Math.min(1, CLARTE_TRACE[nTr] + .08))[0] + '\n' + brouillerTrame(trc, CLARTE_TRACE[nTr]).join('\n');   // la même copie pour tous : comparer ne déchiffre rien
+    const ecH = !!res.infos[mon.id].ecoute;   // D148 : une écoute ciblée relance toujours la trace
+    if ((t.niveau >= 2 && nTr <= 3) || ecH) { const txt = '▚ ' + brouillerTrame(['INTRUSION DANS LE RÉSEAU'], Math.min(1, CLARTE_TRACE[nTr] + .08))[0] + '\n' + brouillerTrame(trc, CLARTE_TRACE[nTr]).join('\n');   // la même copie pour tous : comparer ne déchiffre rien
       vivantsG().filter(p => p.camp === 'H').forEach(p => prive(p.id, txt, 'moniteur')); }
   }
+  // D148 : écoute ciblée — relevé lisible à 80 % minimum pour le Moniteur, alerte brouillée pour la cible
+  Object.entries(res.infos).forEach(([id, inf]) => {
+    if (inf.ecoute) { const e = inf.ecoute, mo = P_(+id), cl = Math.max(.8, CLARTE_TRAME[Math.min(5, g.moniteur.trames)] || 0);
+      const L = [`NŒUD ÉCOUTÉ : ${P_(e.cible).nom}`, e.emis.length ? `REQUÊTE ÉMISE VERS : ${e.emis.map(x => P_(x).nom).join(', ')}` : 'REQUÊTE ÉMISE : AUCUNE', `REQUÊTES REÇUES : ${e.recues}${e.bloquees ? ` DONT ${e.bloquees} ATTAQUE${e.bloquees > 1 ? 'S' : ''} BLOQUÉE${e.bloquees > 1 ? 'S' : ''}` : ''}`];
+      msg.push(['Moniteur', `Écoute de ${P_(e.cible).nom} par ${mo.nom} : ${L.slice(1).join(' · ')}`]);
+      prive(mo.id, '▚ ' + brouillerTrame(['ÉCOUTE CIBLÉE'], 1)[0] + '\n' + brouillerTrame(L, cl).join('\n'), 'moniteur'); }
+    if (inf.ecoute_detectee) { const cl = CLARTE_TRACE[Math.min(3, g.hackersTrace)];
+      prive(+id, '▚ ' + brouillerTrame(['⚠ ÉCOUTE DÉTECTÉE SUR TON NŒUD'], cl)[0], 'moniteur'); }
+  });
   // D75 : nouveaux rôles
   ev.filter(e => e.type === 'restauration').forEach(e => {   // D78 : restauration de nuit, silencieuse ou corrompue
     if (e.corrompue) { msg.push(['Sauvegarde', `Restauration de ${nm(e.id)}… mais corrompue : ce terminal devient une Anomalie (Sauvegarde corrompue). Personne ne sait de qui il s'agit.`]); alerte(e.id, 'RESTAURATION CORROMPUE', 'Ton terminal est tombé cette nuit… et ta restauration a mal tourné. Tu es maintenant une Anomalie : regarde ta carte.'); prive(e.id, 'Ta restauration est corrompue : tu restes en ligne, mais tu es maintenant une Anomalie. Tu gagnes en solo si tu es encore en ligne à la fin de la partie. Le réseau va subir des phénomènes…', 'corrompue'); }
@@ -3933,7 +3989,7 @@ function resoudre() {
   else if (trans.length) { bribes = trans.map(t => ({ nom: brouiller(t.nom), mot: brouiller(t.mot) })); msg.push(['Logs fantômes', 'Bribes affichées sur l\'écran : ' + trans.map(t => `${t.de} → ${t.nom} · ${t.mot}`).join(' ; ')]); }
   const restaures = ev.filter(e => e.type === 'restauration' && e.publique).map(e => e.id);
   const corruption = ev.some(e => e.type === 'restauration' && e.corrompue);
-  S.matin = { n: g.nuit, morts: res.morts.slice(), restaures, corruption, phenomenes: phenos.map(e => ({ t: e.t, titre: TITRES_PHENOMENES[e.t], txt: textePhenomene(e, nm) })), e404: res.erreur404, honeypot, messages: msg, bribes, captes };
+  S.matin = { n: g.nuit, morts: res.morts.slice(), restaures, corruption, phenomenes: phenos.map(e => ({ t: e.t, titre: TITRES_PHENOMENES[e.t], txt: textePhenomene(e, nm) })), e404: res.erreur404, honeypot, messages: msg, bribes, captes, hantes: hantesDuMatin() };
   if (g.fini) g.ripostesEnAttente = [];
   S.phase = 'matin'; S.timer = null;
   if (corruption || phenos.length) setTimeout(() => annoncer('⚠ ANOMALIE RÉSEAU', [corruption ? 'Restauration corrompue : une Anomalie vient d\'apparaître sur le réseau.' : '', ...phenos.map(e => TITRES_PHENOMENES[e.t].charAt(0) + TITRES_PHENOMENES[e.t].slice(1).toLowerCase() + ' : ' + textePhenomene(e, nm))].filter(Boolean).join(' '), 'glitch', 9000), 2500);   // D79 : le chaos est toujours annoncé
@@ -3955,6 +4011,8 @@ function texteTrame(t) {
   if (t.niveau >= 2) L.push(t.cible != null ? `CIBLE VISÉE : ${P_(t.cible).nom}` : 'CIBLE VISÉE : AUCUNE');
   if (t.niveau >= 3) L.push(t.lien ? `LIAISON DÉTECTÉE : ${P_(t.lien[0]).nom} <> ${P_(t.lien[1]).nom}` : 'LIAISON DÉTECTÉE : AUCUNE');
   if (t.niveau >= 4 && t.hacker != null) L.push(`SIGNATURE HOSTILE : ${P_(t.hacker).nom}`);
+  if (t.echo != null) L.push(`ÉCHO DE VOTE : ${t.echo} NŒUD${t.echo > 1 ? 'S' : ''} HOSTILE${t.echo > 1 ? 'S' : ''} GROUPÉ${t.echo > 1 ? 'S' : ''} SUR UNE MÊME CIBLE`);   // D148
+  if (t.ping) L.push(`PING : ${P_(t.ping[0]).nom} <> ${P_(t.ping[1]).nom} · ${t.ping[2] ? 'MÊME CAMP' : 'CAMPS DIFFÉRENTS'}`);
   return L;
 }
 // chaque caractère survit avec la probabilité « clarté » ; sinon il est remplacé par un parasite (lettre, chiffre ou bloc)
@@ -3967,7 +4025,8 @@ function brouillerTrame(L, clarte) {
 const CLARTE_TRACE = [0, .35, .6, .85];
 function texteTrace(mon) {
   const n = Math.min(3, g.hackersTrace), L = ['INTRUSION DÉTECTÉE : ÉCOUTE PASSIVE'];
-  if (n >= 2) L.push(`INITIALE DE L'ESPION : ${mon.nom[0].toUpperCase()}`);
+  if (n >= 2) { const k = 1 + ((g.moniteur && g.moniteur.ecoutes) || 0), N = [...mon.nom.toUpperCase()];   // D148 : chaque écoute ciblée trahit une lettre de plus
+    L.push(k <= 1 ? `INITIALE DE L'ESPION : ${N[0]}` : `PSEUDO PARTIEL : ${N.map((c, i) => i < k || c === ' ' ? c : '_').join('')}`); }
   if (n >= 3) {   // les deux faux suspects sont tirés une fois pour toutes : recouper les nuits n'apprend rien de plus
     if (!S.traceSuspects || S.traceSuspects.mon !== mon.id) S.traceSuspects = { mon: mon.id, ids: vivantsG().filter(p => p.camp !== 'H' && p.id !== mon.id).sort(() => Math.random() - .5).slice(0, 2).map(p => p.id) };
     L.push(`SUSPECTS : ${[mon.id, ...S.traceSuspects.ids].map(id => P_(id).nom).sort().join(', ')}`); }
@@ -4020,7 +4079,7 @@ function validerRiposte(annuler) {
 }
 
 // ---------------------------------------------------------------- jour : Diagnostic et Purge
-function lancerDiagnostic() { if (S.phase !== 'matin') return; if (botsB()) BOTS.debutJour(g, B); { const sv = joueurJoue('sauvegarde'); if (sv && estBot(sv.id) && botsB()) BOTS.sauvegarderBot(g); } S.modOk = false; moderateurBot(); S.phase = 'diagnostic'; lancerTimer(S.cfg.diag * 60, 'Diagnostic'); maj(); }
+function lancerDiagnostic() { if (S.phase !== 'matin') return; if (botsB()) BOTS.debutJour(g, B); { const sv = joueurJoue('sauvegarde'); if (sv && estBot(sv.id) && botsB()) BOTS.sauvegarderBot(g); } S.modOk = false; S.ecouteOk = false; moderateurBot(); moniteurBot(); S.phase = 'diagnostic'; lancerTimer(S.cfg.diag * 60, 'Diagnostic'); maj(); }
 // D75 : un Modérateur bot suspend le compte du joueur le plus suspect à ses yeux
 function moderateurBot() {
   const m = joueurJoue('moderateur');
@@ -4039,9 +4098,9 @@ function lancerPurge() {
 function votesEffectifs(votes) { return votesDetournes(g, votes); }
 const nbDetournes = votes => { const e = votesEffectifs(votes); return Object.keys(e).filter(k => e[k] != null && +e[k] !== +votes[k]).length; };
 function compterVotes(votesBruts) {
-  const votes = votesEffectifs(votesBruts);
+  const votes = votesEffectifs(votesBruts), jv = juryVoix(); if (jv) votes[jv.voteur] = jv.cible;   // D148 : jury d'outre-tombe
   const md = modDuJour(g) || {}, av = g.avion && g.avion.jour === g.jour + 1 ? g.avion.id : null;   // D141
-  const v = Object.fromEntries(Object.entries(votes).filter(([vo, c]) => c != null && +vo !== g.muet && +vo !== av && (P_(+vo).vivant || md.fantome === +vo) && P_(+c).vivant));
+  const v = Object.fromEntries(Object.entries(votes).filter(([vo, c]) => c != null && +vo !== g.muet && +vo !== av && (P_(+vo).vivant || md.fantome === +vo || (jv && jv.voteur === +vo)) && P_(+c).vivant));
   const t = {}; Object.values(v).forEach(c => { t[c] = (t[c] || 0) + 1; });
   // D57 : l'IA en tête → ses voix disparaissent (la classe ne voit que le 2e choix)
   const ia = g.players.find(p => p.vivant && p.role === 'ia'); const m = Math.max(0, ...Object.values(t));
@@ -4065,7 +4124,10 @@ function finaliserPurge(choix) {
   const j0 = g.journal.length;
   const ask = { ...ASK, revote: () => choix == null ? {} : Object.fromEntries(Object.entries(votesEffectifs(votes)).filter(([, c]) => +c === choix)) };
   const co0 = new Set(g.coVainqueurs);
-  const res = purge(g, votesEffectifs(votes), ask);
+  const jv = juryVoix(), vE = votesEffectifs(votes);   // D148 : jury d'outre-tombe (une fois par partie)
+  if (jv) { vE[jv.voteur] = jv.cible; g.jury = { jour: g.jour + 1, voteur: jv.voteur }; S.juryUtilise = true; }
+  const res = purge(g, vE, ask); g.jury = null;
+  if (jv) log(g, 'jury', { id: jv.cible, n: Object.values(S.purge.jury).filter(c => c === jv.cible).length });
   const hh = g.historique && g.historique[g.historique.length - 1]; if (hh && hh.type === 'jour') hh.bruts = { ...votes };   // pour le rapport : votes détournés
   detecterMainMorte(j0);
   const ev = g.journal.slice(j0);
@@ -4084,7 +4146,7 @@ function finaliserPurge(choix) {
     rebond: (ev.find(x => x.type === 'vote_rebondit') || {}).id ?? null,
     iaEcartee: (ev.find(x => x.type === 'rebond_ia') || {}).voix || 0,
     egalite: !!S.purge.egalite, honeypot: g.coVainqueurs.has('honeypot') && !co0.has('honeypot'),
-    fork: (ev.find(x => x.type === 'fork') || {}).id ?? null, inverse: !!ev.find(x => x.type === 'vote_inverse'), courtCircuit: ev.some(x => x.type === 'court_circuit'),   // D141 ; D143
+    fork: (ev.find(x => x.type === 'fork') || {}).id ?? null, inverse: !!ev.find(x => x.type === 'vote_inverse'), jury: jv ? P_(jv.cible).nom : null, courtCircuit: ev.some(x => x.type === 'court_circuit'),   // D141 ; D143
   };
   S.purge.egalite = null; S.phase = 'depouillement'; S.timer = null;
   if (g.fini) g.ripostesEnAttente = [];
@@ -4236,7 +4298,7 @@ function rPilote() {
 }
 
 // ---------------------------------------------------------------- pilotage de l'écran classe (comme la télécommande de Pi-ckles)
-const REGLAGES_PARTAGES = ['modeClasse', 'rapide', 'brouillage', 'avanceAuto', 'compoPublique', 'revelerRoles', 'diag'];
+const REGLAGES_PARTAGES = ['modeClasse', 'rapide', 'brouillage', 'hantise', 'epitaphe', 'jury', 'avanceAuto', 'compoPublique', 'revelerRoles', 'diag'];
 let TBE = null;
 function envoyerReglages() { if (LIEN) LIEN.envoyer({ t: 'reglages', to: 'CL', r: Object.fromEntries(REGLAGES_PARTAGES.map(k => [k, S.cfg[k]])) }); }
 function cmdTableau(cmd, p) { if (LIEN) LIEN.envoyer({ t: 'tb', to: 'CL', cmd, p }); if (fenClasse && !fenClasse.closed) { try { fenClasse.postMessage({ t: 'tb', cmd, p }, '*'); } catch (e) { } } }
@@ -4288,7 +4350,7 @@ function recevoirMJ(m) {
     const t = S.tablettes[tid];
     if (t) t.build = m.build || '';
     if (!t) { S.tablettes[tid] = { nom, ordre: Date.now(), vu: Date.now(), build: m.build || '' }; dejaEnvoye[tid] = null; if (S.phase === 'config') recalculerCompo(); autoAssocier(); maj(); return; }
-    t.vu = Date.now();
+    t.vu = Date.now(); if (LIEN) LIEN.envoyer({ t: 'pong', to: tid });   // D150 : battement de cœur pour la tablette
     if (t.nom !== nom && S.phase === 'config' && !t.nomForce) { t.nom = nom; maj(); return; }
     if (!dejaEnvoye[tid]) publier(tid);
     return;
@@ -4312,6 +4374,9 @@ function actionTablette(tid, k, v) {
   if (k === 'dossier') { (S.dossiersLus = S.dossiersLus || {})[pid] = true; majTablette(); maj(); return; }
   if (k === 'reveil') { (S.privesLus = S.privesLus || {})[pid] = (S.prives[pid] || []).length; (S.reveilVu = S.reveilVu || {})[pid] = g.nuit; majTablette(); return; }
   const fantomeVote = S.phase === 'purge' && (modDuJour(g) || {}).fantome === pid;   // D141
+  if (k === 'jury') { if (!p.vivant && S.phase === 'purge' && S.purge && !S.purge.egalite && !S.juryUtilise && P_(v) && P_(v).vivant) { (S.purge.jury = S.purge.jury || {})[pid] = v; majTablette(); maj(); } return; }   // D148
+  if (k === 'hante') { if (!p.vivant && S.phase === 'nuit' && S.nuit && P_(v) && P_(v).vivant) { (S.nuit.hantes = S.nuit.hantes || {})[pid] = v; majTablette(); } return; }
+  if (k === 'epitaphe') { if (Number.isInteger(v) && v >= 0 && v < EPITAPHES.length) { (S.epitaphes = S.epitaphes || {})[pid] = v; majTablette(); } return; }
   if (!p.vivant && !fantomeVote) return;
   if (k === 'logs') { if (!['config', 'distribution', 'fin'].includes(S.phase) && sauvegarderLogs(g, pid)) maj();   /* l'info permanente de « Mes infos » suffit (pas de doublon) */ return; }   // D79
   if (S.riposte) { if (S.riposte.pf !== pid) return; if (k === 'riposte' && P_(v) && P_(v).vivant) { S.riposte.cible = v; S.riposte.recu = false; } if (k === 'ok' && S.riposte.cible != null) S.riposte.recu = true; majTablette(); return; }
@@ -4322,6 +4387,8 @@ function actionTablette(tid, k, v) {
     return;
   }
   // D75 : Modérateur — pendant le Diagnostic, il suspend le compte d'un joueur pour la Purge suivante
+  if (S.phase === 'diagnostic' && roleJoue(p) === 'moniteur' && !p.discredite) { if (k === 'ok') { S.ecouteOk = true; majTablette(); maj(); return; } if (S.ecouteOk) return;   // D148
+    if (k === 'ecoute' && P_(v) && P_(v).vivant && v !== pid) { g.ecoute = g.ecoute && g.ecoute.cible === v ? null : { par: pid, cible: v }; majTablette(); maj(); } return; }
   if (S.phase === 'diagnostic' && roleJoue(p) === 'moderateur') { if (k === 'ok') { S.modOk = true; majTablette(); maj(); return; } if (S.modOk || p.discredite) return; if (k === 'muet' && P_(v) && P_(v).vivant && v !== pid && v !== g.muetDernier) { g.muet = g.muet === v ? null : v; majTablette(); maj(); } return; }
   if (S.phase !== 'nuit') return;
   const c = appelCourant(), a = S.nuit.a;
@@ -4405,6 +4472,7 @@ function vueTablette(tid) {
   const titres = { distribution: 'Distribution des identités', nuit: `Nuit ${S.nuit ? S.nuit.n : ''} · Maintenance`, matin: `Matin ${S.matin ? S.matin.n : ''} · Rapport`, diagnostic: `Jour ${g.jour + 1} · Diagnostic`, purge: `Jour ${g.jour + 1} · Purge`, depouillement: `Jour ${g.jour} · Dépouillement`, fin: 'Fin de partie' };
   const v = { partie: S.idPartie || '', alerte: (S.alertes || {})[pid] || null, ecran: 'jeu', nom: p.nom, phase: S.phase, titre: titres[S.phase] || '', timer: S.timer, moi: { role: p.role, joue: roleJoue(p), vivant: p.vivant, converti: p.converti, roleAvant: p.converti ? (p.roleAvant || p.roleInitial) : null, mort: p.vivant || !p.mort ? null : { cause: p.mort.cause === 'elu' ? "purgé par l'Élu" : CAUSES[p.mort.cause] || 'cause inconnue', quand: p.mort.phase === 'jour' ? 'jour ' + p.mort.jour : 'nuit ' + p.mort.nuit } }, vivants: ch(V), infos: [], journal: S.prives[pid] || [], action: null, vote: null, log: null, annonce: null, fin: null };
   if (S.phase === 'distribution' && S.lancement) v.lancement = true;
+  if (S.cfg.epitaphe !== false && S.phase !== 'fin') v.epitaphe = { L: EPITAPHES, sel: (S.epitaphes || {})[pid] ?? null };   // D148
   // informations permanentes
   const I = (txt, imgK) => v.infos.push({ txt, img: imgK || null });
   if (p.camp === 'H' && !g.options.doom) { const cp = g.players.filter(x => x.camp === 'H' && x.id !== pid); I('Tes complices : ' + (cp.map(x => x.nom + (x.role === 'agent' ? ' (Agent)' : '') + (x.vivant ? '' : ' ✝')).join(', ') || 'aucun'), 'hacker'); }
@@ -4443,6 +4511,12 @@ function vueTablette(tid) {
   if (S.riposte && S.riposte.pf === pid) { v.action = { id: 'riposte', cap: 'PURGE ÉCLAIR', titre: 'Riposte du Pare-feu', valide: !!S.riposte.recu, blocs: [{ k: 'riposte', titre: 'Déconnecte immédiatement un joueur', choix: ch(V), max: 1, sel: S.riposte.cible != null ? [S.riposte.cible] : [] }] }; return v; }
   if (!p.vivant && S.phase === 'purge' && S.purge && !S.purge.egalite && (modDuJour(g) || {}).fantome === pid) {   // D141 : vote fantôme
     v.vote = { k: 'vote', titre: '👻 Vote fantôme', choix: ch(autres), max: 1, sel: S.purge.votes[pid] != null ? [+S.purge.votes[pid]] : [], recus: V.filter(x => S.purge.votes[x.id] != null).length, total: V.length }; return v; }
+  if (!p.vivant && S.phase === 'purge' && S.purge && !S.purge.egalite && S.cfg.jury !== false && !S.juryUtilise && forensiqueEnLigne() && g.players.filter(x => !x.vivant).length >= 3) {   // D148 : jury d'outre-tombe
+    const j = S.purge.jury || {};
+    v.vote = { k: 'jury', act: 'jury', cap: "👻 JURY D'OUTRE-TOMBE", question: 'Contre qui ajouter ta voix ?', aide: 'Si la majorité des déconnectés vise le même joueur, il reçoit une voix de plus à cette Purge (une seule fois par partie).', choix: ch(V), max: 1, sel: j[pid] != null ? [j[pid]] : [] }; return v; }
+  if (!p.vivant && S.phase === 'nuit' && S.nuit && S.cfg.hantise !== false && forensiqueEnLigne()) {   // D148 : hantise ; D149 : seulement avec le Forensique
+    const h = S.nuit.hantes || {};
+    v.vote = { k: 'hante', act: 'hante', cap: '👻 HANTISE', question: 'Qui veux-tu hanter cette nuit ?', aide: 'Au matin, le tableau affichera combien de fantômes suivent chaque joueur. À toi de choisir : vérité ou bluff.', choix: ch(V), max: 1, sel: h[pid] != null ? [h[pid]] : [] }; }
   if (!p.vivant) { if (S.phase === 'fin') { v.fin = finTablette(p); v.rapportPartie = S.fin && S.fin.rapport; } if (ghost) v.fantome = { noms: V.map(x => x.nom), mots: MOTS_LOG, envoye: S.nuit.trans[pid] || null, forensique: !!(joueurRole('forensique') && joueurRole('forensique').vivant) }; return v; }
   // actions
   if (S.riposte) {
@@ -4451,6 +4525,9 @@ function vueTablette(tid) {
   } else if (S.phase === 'nuit') {
     const c = appelCourant();
     if (appelReel(c) && acteurs(c).some(x => x.id === pid)) v.action = actionPour(pid, c);
+  } else if (S.phase === 'diagnostic' && roleJoue(p) === 'moniteur' && !p.discredite) {   // D148 : écoute ciblée, choisie le jour
+    v.action = { id: 'ecoute', jour: true, titre: 'Écouter un nœud', valide: !!S.ecouteOk, info: [{ t: "La nuit prochaine, tu écoutes ce nœud : au matin, tu sauras vers qui il a émis et combien de requêtes il a reçues (jamais son rôle). Attention : la cible peut détecter l'écoute, et les Hackers remontent ta trace. Facultatif." }],
+      blocs: [{ k: 'ecoute', titre: 'Écouter le nœud de…', choix: ch(autres), max: 1, sel: g.ecoute && g.ecoute.par === pid ? [g.ecoute.cible] : [] }] };
   } else if (S.phase === 'diagnostic' && roleJoue(p) === 'moderateur' && p.discredite) {   // D144
     v.action = { id: 'moderateur', jour: true, titre: 'Suspendre un compte', valide: !!S.modOk, info: [{ t: '📵 Discrédité : tu ne peux plus suspendre de compte. Valide pour donner le change.', c: 'rouge' }], blocs: [] };
   } else if (S.phase === 'diagnostic' && roleJoue(p) === 'moderateur') {
@@ -4589,12 +4666,12 @@ function vueClasse() {
   if (S.annonce) return { ...base, ecran: 'annonce', k: 'annonce' + S.annonce.t, annonce: S.annonce };
   const ph = S.phase;
   if (ph === 'config' || ph === 'distribution') return { ...base, ecran: 'lobby', k: 'lobby', pret: ph === 'distribution', briefing: ph === 'config' && !!S.briefing, lancement: ph === 'distribution' && !!S.lancement, compo: S.cfg.compoPublique ? compoAffichee() : null, qr: urlTablette(S.salle), relais: !!(LIEN && LIEN.url), tablettes: tabletsActives().length };
-  const mortInfo = id => { const p = P_(id), r = revele(p); return { nom: p.nom, role: r, elu: !!(p.mort && p.mort.cause === 'elu'), contamine: !!p.converti && r !== 'chiffre' && r !== '?' }; };
+  const mortInfo = id => { const p = P_(id), r = revele(p); return { nom: p.nom, role: r, epitaphe: epitapheDe(id), elu: !!(p.mort && p.mort.cause === 'elu'), contamine: !!p.converti && r !== 'chiffre' && r !== '?' }; };
   if (S.riposte) return { ...base, ecran: 'riposte', k: 'riposte' + S.riposte.pf + ':' + g.journal.length, riposte: { nom: P_(S.riposte.pf).nom } };
   if (ph === 'nuit') { const c = appelCourant(); return { ...base, ecran: 'nuit', k: 'nuit' + S.nuit.n + ':' + S.nuit.i, nuit: S.nuit.n, appel: { id: c.id, titre: c.titre, role: c.role || null, texte: texteAppel(c), i: S.nuit.i + 1, n: S.nuit.appels.length } }; }
   if (ph === 'matin' || ph === 'diagnostic') {
     const m = S.matin;
-    return { ...base, ecran: ph, k: ph + m.n, nuit: m.n, jour: g.jour + 1, matin: { morts: m.morts.map(mortInfo), restaures: (m.restaures || []).map(id => P_(id).nom), corruption: !!m.corruption, phenomenes: m.phenomenes || [], e404: m.e404, honeypot: m.honeypot, bribes: m.bribes || [], captes: m.captes || 0 } };
+    return { ...base, ecran: ph, k: ph + m.n, nuit: m.n, jour: g.jour + 1, matin: { morts: m.morts.map(mortInfo), restaures: (m.restaures || []).map(id => P_(id).nom), corruption: !!m.corruption, phenomenes: m.phenomenes || [], e404: m.e404, honeypot: m.honeypot, hantes: m.hantes || [], bribes: m.bribes || [], captes: m.captes || 0 } };
   }
   if (ph === 'purge') {
     if (S.purge.egalite) return { ...base, ecran: 'depouillement', k: 'egal' + g.jour, jour: g.jour + 1, depouillement: { barres: barres(compterVotes(S.purge.votes).t), egalite: S.purge.egalite.map(id => P_(id).nom) } };
@@ -4605,7 +4682,7 @@ function vueClasse() {
     return { ...base, ecran: 'depouillement', k: 'depouil' + g.jour, jour: g.jour, depouillement: {
       barres: barres(r.tally), elimine: r.elimine != null ? mortInfo(r.elimine) : null,
       emportes: r.morts.filter(id => id !== r.elimine && id !== r.fork).map(mortInfo),
-      rejet: r.rejet != null ? P_(r.rejet).nom : null, restaure: r.restaure != null ? P_(r.restaure).nom : null, systeme: r.systeme ? { valide: r.systeme.valide, noms: r.systeme.ids.map(id => P_(id).nom) } : null, rebond: r.rebond != null ? P_(r.rebond).nom : null, honeypot: r.honeypot, fork: r.fork != null ? P_(r.fork).nom : null, inverse: !!r.inverse, courtCircuit: !!r.courtCircuit } };
+      rejet: r.rejet != null ? P_(r.rejet).nom : null, restaure: r.restaure != null ? P_(r.restaure).nom : null, systeme: r.systeme ? { valide: r.systeme.valide, noms: r.systeme.ids.map(id => P_(id).nom) } : null, rebond: r.rebond != null ? P_(r.rebond).nom : null, honeypot: r.honeypot, fork: r.fork != null ? P_(r.fork).nom : null, inverse: !!r.inverse, courtCircuit: !!r.courtCircuit, jury: r.jury || null } };
   }
   if (ph === 'fin' && S.rapport && S.fin.rapport) { const R = S.fin.rapport, i = Math.min(S.rapport.i, R.tours.length);
     const frise = R.tours.map(t => ({ type: t.type, n: t.n, morts: t.evts.filter(e => e.mort).length })).concat([{ type: 'ids', n: 0, morts: 0 }]);
@@ -4700,6 +4777,8 @@ function rConfig() {
   <section class="carte-bloc"><h3>Options de la partie</h3>
     ${[['compoPublique', kl('Afficher la composition à tous', 'Afficher la composition à la classe')], ['revelerRoles', 'Révéler le rôle des déconnectés'], ['brouillage', 'Appeler aussi les rôles déconnectés (brouillage)'], ['doom', 'Mode Doom Attack (secret : aucun vrai Hacker)']].map(([k, l]) => `<label class="bascule"><input type="checkbox" data-cfg="${k}" ${S.cfg[k] ? 'checked' : ''}><span>${l}</span></label>`).join('')}
     <label class="bascule desactive"><input type="checkbox" disabled><span>Mode SNT, niveau Seconde (lot 4)</span></label>
+    <h4 style="margin-top:14px">👻 Joueurs déconnectés</h4><p class="aide">Seulement tant que l'Expert forensique est en ligne : sans lui, plus de hantise ni de jury, et les épitaphes arrivent en morceaux.</p>
+    ${[['hantise', 'Hantise : chaque nuit, les déconnectés hantent un joueur (affiché au matin)'], ['epitaphe', 'Épitaphe : chaque joueur choisit sa dernière phrase, affichée à sa déconnexion'], ['jury', "Jury d'outre-tombe : une fois par partie, la majorité des déconnectés ajoute une voix à la Purge"]].map(([k, l]) => `<label class="bascule"><input type="checkbox" data-cfg="${k}" ${S.cfg[k] !== false ? 'checked' : ''}><span>${l}</span></label>`).join('')}
   </section>
   ${rRythme()}
   <section class="carte-bloc" id="bloc-compo"><h3>Composition <span class="compte ${tot === n ? '' : 'ko'}">${tot} / ${n}</span></h3>
@@ -4865,8 +4944,43 @@ function rDiagnostic() {
   return `<section class="appel"><div class="appel-tete"><span class="lune grande"></span><div class="on-grow"><div class="petit-cap">JOUR ${g.jour + 1}</div><div class="appel-titre">Diagnostic</div></div>${minuteur()}</div>
     ${aLire('Analysez les logs, confrontez vos adresses IP, débattez.', '<button type="button" class="btn sec mini" data-act="plus60">+1 min</button>')}</section>
     ${rDernierLog(S.matin.morts)}
-    ${rModerateur()}
+    ${rModerateur()}${rEcoute()}
     <button type="button" class="btn grand" data-act="purge">Lancer la Purge →</button>`;
+}
+// D149 : la parole des morts passe par l'Expert forensique (connecté et non discrédité)
+function forensiqueEnLigne() { const f = g && g.players.find(p => p.vivant && !p.discredite && roleJoue(p) === 'forensique'); return !!f; }
+// D148 : épitaphe (choisie d'avance sur la carte ; un bot en a une d'office) — sans Forensique, elle arrive en morceaux (D149)
+function epitapheDe(id) { if (S.cfg.epitaphe === false) return null; const i = (S.epitaphes || {})[id]; const t = i != null ? EPITAPHES[i] : estBot(id) ? EPITAPHES[id % EPITAPHES.length] : null;
+  return t && !forensiqueEnLigne() ? brouiller(t) : t; }
+// D148 : hantise — chaque nuit, chaque déconnecté hante un vivant ; affiché au matin
+function hantesDuMatin() {
+  if (S.cfg.hantise === false || !S.nuit || !forensiqueEnLigne()) return [];   // D149
+  const h = { ...(S.nuit.hantes || {}) };
+  g.players.filter(p => !p.vivant && !(p.mort && p.mort.phase === 'nuit' && p.mort.nuit === g.nuit) && estBot(p.id) && botsB() && h[p.id] == null).forEach(p => { const V = vivantsG(); if (V.length && Math.random() < .7) h[p.id] = V[Math.floor(Math.random() * V.length)].id; });
+  const t = {}; Object.values(h).forEach(c => { if (P_(c) && P_(c).vivant) t[c] = (t[c] || 0) + 1; });
+  return Object.entries(t).sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ nom: P_(+id).nom, n }));
+}
+// D148 : jury d'outre-tombe — une fois par partie, une voix de plus si la majorité des déconnectés vise le même joueur
+function juryVoix() {
+  if (S.cfg.jury === false || S.juryUtilise || !S.purge || !forensiqueEnLigne()) return null;   // D149
+  const morts = g.players.filter(p => !p.vivant), j = S.purge.jury = S.purge.jury || {};
+  if (morts.length < 3) return null;
+  morts.filter(p => estBot(p.id) && botsB() && j[p.id] == null).forEach(p => { const v = S.purge.votes; const L = Object.values(v).filter(c => c != null); if (L.length && Math.random() < .5) j[p.id] = L[Math.floor(Math.random() * L.length)]; });
+  const t = {}; Object.entries(j).forEach(([m, c]) => { if (P_(c) && P_(c).vivant) (t[c] = t[c] || []).push(+m); });
+  const md = modDuJour(g) || {};
+  const best = Object.entries(t).find(([, L]) => L.length * 2 > morts.length);
+  if (!best) return null;
+  const voteur = best[1].find(m => m !== md.fantome); return voteur == null ? null : { voteur, cible: +best[0] };
+}
+// D148 : écoute ciblée du Moniteur (choisie le jour, lue au matin)
+function moniteurBot() { const m = joueurJoue('moniteur'); if (!m || !m.vivant || m.discredite || !estBot(m.id) || !botsB() || Math.random() < .3) return;
+  const L = vivantsG().filter(p => p.id !== m.id); if (L.length) { g.ecoute = { par: m.id, cible: L[Math.floor(Math.random() * L.length)].id }; S.ecouteOk = true; } }
+function rEcoute() {
+  const m = joueurJoue('moniteur'); if (!m || !m.vivant || m.discredite) return '';
+  const L = vivantsG().filter(p => p.id !== m.id), c = g.ecoute && g.ecoute.par === m.id ? g.ecoute.cible : null;
+  return `<section class="carte-bloc"><h4>📡 Moniteur · ${esc(m.nom)} · écoute de la nuit prochaine</h4>
+    <p class="aide">${aTablette(m.id) ? (c != null ? (S.ecouteOk ? '✓ Choix validé sur sa tablette.' : 'Choix en cours sur sa tablette…') : 'Il choisit sur sa tablette (facultatif).') : 'Sans tablette : il te montre discrètement qui écouter.'}</p>
+    ${chips(L, c, 'ecoute', new Set())}</section>`;
 }
 // D75 : le Modérateur (yeux ouverts, en secret sur sa tablette — ou désigné discrètement au MJ) suspend un compte pour la Purge
 function rModerateur() {
@@ -5082,6 +5196,7 @@ const ACT = {
   diagnostic: () => lancerDiagnostic(),
   purge: () => lancerPurge(),
   cand: el => { S.purge.cand = +el.dataset.id; rendu(); },
+  ecoute: el => { const v = +el.dataset.id, m = joueurJoue('moniteur'); if (!m) return; g.ecoute = g.ecoute && g.ecoute.cible === v ? null : { par: m.id, cible: v }; S.ecouteOk = g.ecoute != null; sauver(); rendu(); },   // D148
   muet: el => { const v = +el.dataset.id; g.muet = g.muet === v ? null : v; S.modOk = g.muet != null; sauver(); rendu(); },
   votant: el => { const v = +el.dataset.id, P = S.purge; if (P.cand == null || v === g.muet) return; if (+P.votes[v] === P.cand) delete P.votes[v]; else P.votes[v] = P.cand; sauver(); rendu(); },
   'tous-cand': () => { const P = S.purge; vivantsG().forEach(p => { if (P.votes[p.id] == null && p.id !== P.cand && p.id !== g.muet) P.votes[p.id] = P.cand; }); rendu(); },
@@ -5419,7 +5534,7 @@ function carteMort(m, grand) {
   const idt = m.role === 'chiffre' ? 'Son identité numérique est chiffrée.' : m.role && m.role !== '?' ? `Son identité numérique était : ${nomRole(m.role)}.` : 'Son identité reste masquée.';
   const cont = m.contamine ? '<div class="c-mort-cont">☣ Contamination de l\'Agent : ce terminal jouait pour les Hackers.</div>' : '';
   const elu = m.elu ? `<div class="c-mort-elu">✦ Anomalie purgée par l'Élu · retrait propre, aucun effet en chaîne${m.role === 'glitch' ? ' · ses infectés sont libérés' : m.role === 'fakenewser' ? ' · ses pions sont libérés' : ''}</div>` : '';
-  return `<div class="c-carte-mort ${grand ? 'grand' : ''}" style="--cc:${m.role && CAMPS[campDe(m.role)] && m.role !== 'chiffre' && m.role !== '?' ? campCoul(m.role) : '#9FB2CC'}">${im ? `<img src="${im}" alt="">` : '<span class="c-mort-vide">?</span>'}<div><div class="nom dec">${esc(m.nom.toUpperCase())}</div><div class="idt">${esc(idt)}</div>${cont}${elu}</div></div>`;
+  return `<div class="c-carte-mort ${grand ? 'grand' : ''}" style="--cc:${m.role && CAMPS[campDe(m.role)] && m.role !== 'chiffre' && m.role !== '?' ? campCoul(m.role) : '#9FB2CC'}">${im ? `<img src="${im}" alt="">` : '<span class="c-mort-vide">?</span>'}<div><div class="nom dec">${esc(m.nom.toUpperCase())}</div><div class="idt">${esc(idt)}</div>${m.epitaphe ? `<div class="c-epi">🪦 « ${esc(m.epitaphe)} »</div>` : ''}${cont}${elu}</div></div>`;
 }
 
 const ASTUCES = [['1 · Connecte-toi', 'Scanne le QR code, entre ton prénom ou un pseudo.'], ['2 · Garde ton secret', 'Ta tablette contre toi : personne ne doit voir ton identité.'], ['3 · La nuit', 'Yeux fermés. Ta tablette s\'allume quand ton rôle est appelé.'], ['4 · Le jour', 'Débattez, puis votez sur la tablette pour purger un suspect.']];
@@ -5520,6 +5635,7 @@ const ECRANS = {
       <div class="c-corps col">${m.morts.length ? `<div class="c-annonce-ligne">« Rapport de maintenance : cette nuit, ${m.morts.length > 1 ? m.morts.length + ' terminaux ont été déconnectés' : 'un terminal a été déconnecté'} du réseau. »</div>` : ''}${liste}${resto}${chaos}
         ${m.e404 ? `<div class="c-bandeau bleu">${esc(SCRIPT.e404)}</div>` : ''}
         ${m.honeypot ? '<div class="c-bandeau or">LE HONEYPOT A GAGNÉ : le piège a fonctionné. La partie continue.</div>' : ''}
+        ${(m.hantes || []).length ? `<div class="c-hantise"><b>👻 HANTISE</b>${m.hantes.map(h => `<span>${esc(h.nom)} <i>${'👻'.repeat(Math.min(h.n, 6))}${h.n > 6 ? '+' + (h.n - 6) : ''}</i></span>`).join('')}</div>` : ''}
         ${(m.bribes || []).map(b => `<div class="c-parasite">&gt; Un log fantôme remonte en morceaux… <b>${esc(b.nom)} · ${esc(b.mot)}</b> · origine inconnue<span class="clig">_</span></div>`).join('')}
         ${m.captes ? `<div class="c-parasite capte">&gt; ${m.captes > 1 ? m.captes + ' logs fantômes ont été captés' : 'Un log fantôme a été capté'} par l'Expert forensique.<span class="clig">_</span></div>` : ''}
       </div></div>`; },
@@ -5541,6 +5657,7 @@ const ECRANS = {
     else if (d.rebond) issue = `<div class="c-issue bleu"><div class="c-issue-t">LE VOTE REBONDIT</div><div>Sans majorité absolue, la requête contre ${esc(d.rebond)} échoue.</div></div>`;
     else if (d.courtCircuit) issue = '<div class="c-issue violet"><div class="c-issue-t">⚡ COURT-CIRCUIT</div><div>La Purge grille, personne n\'est déconnecté.</div></div>';   // D143
     else issue = '<div class="c-issue"><div class="c-issue-t">PERSONNE N\'EST DÉCONNECTÉ</div></div>';
+    if (d.jury) issue = `<div class="c-bandeau violet">👻 JURY D'OUTRE-TOMBE : les déconnectés ajoutent une voix contre ${esc(d.jury)}.</div>` + issue;   // D148
     if (d.inverse) issue = `<div class="c-bandeau violet">⇅ VOTE INVERSÉ : le terminal le moins visé est désigné.</div>` + issue;   // D141
     if (d.fork) issue += `<div class="c-bandeau violet">⑂ FORK : ${esc(d.fork)} (2e plus visé) est aussi déconnecté.</div>`;
     if (d.systeme) issue += `<div class="c-bandeau vert">💾 ${esc(texteSysteme({ valide: d.systeme.valide, ids: d.systeme.noms }, x => x))}</div>`;   // D79
@@ -6749,7 +6866,12 @@ function initTablette() {
   $('#app').addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('.jc-carte')) { e.preventDefault(); montrer(true); } });
   $('#app').addEventListener('keyup', e => { if (e.target.closest('.jc-carte')) montrer(false); });
   $('#app').addEventListener('submit', e => { e.preventDefault(); const f = e.target; T.salle = f.salle.value.trim().toUpperCase(); T.nom = f.nom.value.trim().slice(0, 18); if (T.salle.length >= 4 && T.nom) rejoindre(); });
-  setInterval(() => { if (T.rejoint) { T.lien.envoyer({ t: 'join', to: 'MJ', nom: T.nom, build: typeof BUILD !== 'undefined' ? BUILD : '' }); rEtatReseau(); } }, 5000);
+  setInterval(() => { if (T.rejoint) { T.lien.envoyer({ t: 'join', to: 'MJ', nom: T.nom, build: typeof BUILD !== 'undefined' ? BUILD : '' });
+    if (T.lien.url && T.lien.wsOk && Date.now() - T.lien.dernier > 15000) T.lien.relancer();   // D150 : la télécommande répond à chaque « join » : 15 s de silence = connexion zombie
+    rEtatReseau(); } }, 4000);
+  // D150 : l'écran ne se met pas en veille pendant la partie (une veille coupe souvent le Wi-Fi des tablettes)
+  const garderEveil = async () => { try { if ('wakeLock' in navigator && !document.hidden && T.rejoint && (!T.verrou || T.verrou.released)) T.verrou = await navigator.wakeLock.request('screen'); } catch (e) { } };
+  document.addEventListener('visibilitychange', garderEveil); document.addEventListener('click', garderEveil, { passive: true });
   setInterval(() => { document.querySelectorAll('#app [data-timer]').forEach(el => { if (T.v && T.v.timer) el.textContent = fmt((T.v.timer.fin - Date.now()) / 1000); }); }, 250);
 }
 function rejoindre() {
@@ -6786,7 +6908,9 @@ function clicTab(e) {
   if (k === 'rp-lobby') { T.voirRp = !T.voirRp; T.dernierHtml = null; rTab(); return; }
   if (k === 'onglet') { T.onglet = el.dataset.k; rTab(); return; }
   if (k === 'vote-choix') { T.choixVote = +el.dataset.id; rTab(); return; }
-  if (k === 'voter') { if (T.choixVote != null) envoyerAct('vote', T.choixVote); return; }
+  if (k === 'voter') { if (T.choixVote != null) envoyerAct((T.v && T.v.vote && T.v.vote.act) || 'vote', T.choixVote); return; }   // D148 : jury / hantise
+  if (k === 'epi') { envoyerAct('epitaphe', +el.dataset.v); T.epiOuv = false; rTab(); return; }
+  if (k === 'epi-ouv') { T.epiOuv = !T.epiOuv; rTab(); return; }
   if (k === 'choix') { envoyerAct(el.dataset.k, +el.dataset.id); return; }
   if (k === 'bascule') { envoyerAct(el.dataset.k, el.dataset.on !== '1'); return; }
   if (k === 'ok') { envoyerAct('ok', true); return; }
@@ -6829,7 +6953,7 @@ function rTab() {
   else if (v.ecran === 'jeu' && v.alerte && v.moi && v.moi.vivant && !v.log && !v.action && !v.vote) html = rAlerte(v);
   else if (v.ecran === 'jeu' && v.dossier) html = rDossier(v);
   else if (v.ecran === 'jeu' && v.reveil && !v.alerte && !v.vote && !(v.action && !v.action.jour)) html = rReveil(v);
-  else if (v.ecran === 'jeu' && v.phase === 'nuit' && v.fantome && !v.log && T.mortVu) html = rFantome(v);
+  else if (v.ecran === 'jeu' && v.phase === 'nuit' && v.fantome && !(v.fantome.envoye && v.vote) && !v.log && T.mortVu) html = rFantome(v);
   else if (v.ecran === 'jeu' && v.phase === 'nuit' && !(v.action) && !v.log && v.moi.vivant) html = rNuitCalme(v);   // un fantôme garde son écran de fantôme la nuit
   else html = rJeu(v);
   T.cleRendu = !v ? 'x' : v.ecran === 'jeu' ? [v.phase, T.onglet, v.action && v.action.id, v.action && v.action.valide, !!v.vote, !!v.muet, v.alerte && v.alerte.t, v.reveil && v.reveil.msgs.length, T.reveilLu, !!v.dossier, !!v.lancement, T.dosOuvert, v.logs && v.logs.dispo, !!v.log, !!v.fin, v.moi && v.moi.vivant].join('|') : v.ecran;
@@ -6900,7 +7024,8 @@ function faceCarte(m) {
 function rCarte(v) {
   return `<section class="jc"><button type="button" class="jc-carte ${T.revele ? 'vu' : ''} ${v.moi.vivant || v.fin ? '' : 'mortc'}" aria-label="Maintenir appuyé pour voir mon rôle">${DOS_A}${faceCarte(v.moi)}${v.moi.vivant || v.fin ? '' : '<span class="jc-tampon">DÉCONNECTÉ</span>'}</button>
     <div class="jc-aide"><b>Maintiens appuyé pour voir ton rôle</b><span>La carte se cache dès que tu lâches.</span></div>
-    ${v.logs && v.moi.vivant && (v.moi.joue || v.moi.role) === 'sauvegarde' && v.phase !== 'distribution' ? (v.logs.dispo ? '<button type="button" class="jc-logs" data-hold="logs"><i></i><span>💾 Maintiens 2 s pour sauvegarder les logs</span></button>' : v.logs.ok ? `<p class="jc-logs-ok">💾 Logs sauvegardés · valables jusqu'à la Purge du jour ${v.logs.expire}</p>` : '') : ''}</section>`;
+    ${v.logs && v.moi.vivant && (v.moi.joue || v.moi.role) === 'sauvegarde' && v.phase !== 'distribution' ? (v.logs.dispo ? '<button type="button" class="jc-logs" data-hold="logs"><i></i><span>💾 Maintiens 2 s pour sauvegarder les logs</span></button>' : v.logs.ok ? `<p class="jc-logs-ok">💾 Logs sauvegardés · valables jusqu'à la Purge du jour ${v.logs.expire}</p>` : '') : ''}</section>${v.epitaphe && v.moi.vivant ? `<div class="jc-epi"><button type="button" class="jc-epi-b" data-t="epi-ouv">🪦 Mon épitaphe : <i>${v.epitaphe.sel != null ? esc(v.epitaphe.L[v.epitaphe.sel]) : 'aucune'}</i></button>
+      ${T.epiOuv ? `<p class="jc-epi-a">Ta dernière phrase, affichée au tableau si tu es déconnecté.</p><div class="jc-epi-l">${v.epitaphe.L.map((x, i) => `<button type="button" class="${i === v.epitaphe.sel ? 'on' : ''}" data-t="epi" data-v="${i}">${esc(x)}</button>`).join('')}</div>` : ''}</div>` : ''}`;
 }
 // ---------------------------------------------------------------- écrans de la maquette (tablette / téléphone)
 const ECLIPSE_TAB = `<svg viewBox="0 0 320 320" class="tl-lune" aria-hidden="true"><circle cx="160" cy="160" r="150" fill="none" stroke="#C9D2DE" stroke-opacity=".18" stroke-dasharray="2 6"/><circle cx="160" cy="160" r="118" fill="#E9EEF4" style="filter:drop-shadow(0 0 22px rgba(233,238,244,.45))"/><circle cx="198" cy="138" r="108" fill="#08090C"/><path d="M 160 42 V 10 M 160 278 V 310 M 42 160 H 10 M 278 160 H 310" stroke="#AEB9C8" stroke-opacity=".5" stroke-width="1.5"/></svg>`;
@@ -6995,7 +7120,7 @@ function rJeu(v) {
   if (v.log) { etat = 'Déconnecté · dernier log'; rouge = true; }
   else if (v.action && v.action.id === 'riposte') { etat = 'Purge éclair · riposte'; rouge = true; }
   else if (v.action) etat = esc(v.titre.replace(' · Maintenance', '')) + " · c'est ton tour";
-  else if (v.vote) { etat = 'Purge · vote secret'; rouge = true; }
+  else if (v.vote) { etat = v.vote.act ? v.vote.cap.replace(/^👻 /, '👻 ') : 'Purge · vote secret'; rouge = !v.vote.act; }
   else if (!m.vivant && !v.fin) etat = '☠ Déconnecté · mode fantôme';
   const fant = !m.vivant && !v.fin;
   const tete = `<header class="tj-tete"><b>MOONLAN</b><span>${esc(T.nom)}${fant ? '<em class="tj-deco-badge">DÉCONNECTÉ</em>' : '<i id="tab-reseau" class="tab-reseau"></i>'}</span></header>
@@ -7054,6 +7179,9 @@ function rOngletAction(v) {
   if (v.vote) {
     const b = v.vote, envoye = b.sel[0], choix = T.choixVote != null && b.choix.some(c => c.id === T.choixVote) ? T.choixVote : envoye;
     if (!b.choix.length) return `<div class="tj-titre grand">Aucun nœud à viser</div><div class="tj-aide">Tous les joueurs encore en ligne sont protégés de ton vote. Ton vote compte comme blanc : attends le dépouillement.</div>`;   // D127 : plus de grille vide
+    if (b.act) return `<div class="tj-cap" style="color:#C9A0FF">${esc(b.cap)}</div><div class="tj-titre grand">${esc(b.question)}</div><div class="tj-aide">${esc(b.aide)}</div>
+      <div class="tj-grille violet ${b.choix.length > 24 ? 'tres-dense' : b.choix.length > 15 ? 'dense' : ''}">${trierNoms(b.choix).map(c => `<button type="button" class="${c.id === choix ? 'on' : ''}" data-t="vote-choix" data-id="${c.id}">${esc(c.nom)}</button>`).join('')}</div>
+      ${envoye != null && envoye === choix ? `<p class="tj-ok">✓ Choix enregistré : ${esc(nomDe(v, envoye))}. Tu peux changer d'avis.</p>` : `<button type="button" class="tj-go bas" data-t="voter" ${choix == null ? 'disabled' : ''}>${choix != null ? 'Valider : ' + esc(nomDe(v, choix)) : 'Choisis un joueur'}</button>`}`;   // D148 : jury d'outre-tombe, hantise
     return `${/fantôme/i.test(b.titre || '') ? '<div class="tj-cap" style="color:#C9A0FF">👻 VOTE FANTÔME · ton terminal se rallume une dernière fois</div>' : ''}<div class="tj-titre grand">Quel nœud déconnecter ?</div><div class="tj-aide">Ton vote reste secret jusqu'au dépouillement${b.total ? ` · ${b.recus} / ${b.total} votes reçus` : ''}</div>
       <div class="tj-grille rouge ${b.choix.length > 24 ? 'tres-dense' : b.choix.length > 15 ? 'dense' : ''}">${trierNoms(b.choix).map(c => `<button type="button" class="${c.id === choix ? 'on' : ''}" data-t="vote-choix" data-id="${c.id}">${esc(c.nom)}</button>`).join('')}</div>
       ${envoye != null && envoye === choix ? `<p class="tj-ok">✓ Vote enregistré contre ${esc(nomDe(v, envoye))}. Tu peux changer d'avis jusqu'au dépouillement.</p>` : `<button type="button" class="tj-go rouge bas" data-t="voter" ${choix == null ? 'disabled' : ''}>${choix != null ? 'Voter contre ' + esc(nomDe(v, choix)) : 'Choisis un nœud'}</button>`}
