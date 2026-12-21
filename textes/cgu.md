@@ -1,5 +1,5 @@
 <!-- MoonLAN · Conditions générales d'utilisation — modifiable à la volée : le jeu relit ce fichier à chaque ouverture de la page.
-     Syntaxe : ## Titre · - liste · **gras** · *italique* · > note discrète · [texte](https://lien) · ligne vide = nouveau paragraphe. -->
+     Syntaxe : ## Titre · ### Sous-titre · - liste · **gras** · *italique* · > note discrète · [texte](https://lien) · ligne vide = nouveau paragraphe. -->
 
 > Version du 22 novembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
 
@@ -9,7 +9,7 @@ MoonLAN est un jeu éducatif de déduction, inspiré du jeu traditionnel du Loup
 
 ## 2. Auteur
 
-Le jeu est édité à titre personnel et non professionnel par Justin RUSALEM, enseignant de mathématiques et de SNT.
+Le jeu est édité à titre personnel et non professionnel par Justin RUSALEM, enseignant de mathématiques et de SNT. Contact : [justin.rusalem@gmail.com].
 
 ## 3. Usage autorisé
 

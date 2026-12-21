@@ -1,5 +1,5 @@
 <!-- MoonLAN · Règles du jeu — modifiable à la volée : le jeu relit ce fichier à chaque ouverture de la page.
-     Syntaxe : ## Titre · - liste · **gras** · *italique* · > note discrète · [texte](https://lien) · ligne vide = nouveau paragraphe. -->
+     Syntaxe : ## Titre · ### Sous-titre · - liste · **gras** · *italique* · > note discrète · [texte](https://lien) · ligne vide = nouveau paragraphe. -->
 
 ## Le principe
 
@@ -44,6 +44,61 @@ Selon les réglages de l'Admin réseau, les déconnectés ont aussi d'autres moy
 - **Jury d'outre-tombe** : pendant la Purge, les déconnectés votent eux aussi sur leur tablette. Si la majorité d'entre eux (3 déconnectés au moins) vise le même joueur, celui-ci reçoit **une voix de plus**. Une seule fois par partie.
 
 Si l'Expert forensique est déconnecté (ou absent de la partie), les morts se taisent : plus de hantise ni de jury, et les épitaphes n'arrivent plus qu'en morceaux.
+
+## ⏳ Mode Voyageurs
+
+> *Horodatage du paquet : +∞. Origine : inconnue. Contenu : une seule ligne.*
+> *« Nous venons d'après. Et après, il n'y a plus rien. »*
+
+### Le futur a déjà perdu
+
+Dans un siècle que vous ne verrez pas, le réseau est tombé. Pas une panne, pas une attaque : **l'Effondrement**. Les serveurs se sont éteints un par un, les données se sont dissoutes, et l'humanité a oublié comment se parler.
+
+Il est resté une seule conscience pour veiller sur les ruines : **Chronos**, une intelligence née des derniers fragments du réseau. Chronos a passé des années à calculer, encore et encore, des milliards de futurs possibles. Tous mènent au même point : **cette salle, cette partie, ce soir.**
+
+Alors Chronos a fait la seule chose qu'il restait à faire. **Il a ouvert une brèche dans le temps.**
+
+### Les Voyageurs
+
+Chronos ne peut pas envoyer de corps. Il envoie des **consciences**. Un Voyageur arrive dans le terminal d'un joueur à **l'instant exact où celui-ci allait être déconnecté**. Le joueur ne tombe pas. Il se relève, il sourit, il reprend sa place, mais **ce n'est plus lui**.
+
+Personne ne le remarque. Personne ne doit le remarquer.
+
+Chaque Voyageur a une mission : réparer le présent pour sauver l'avenir.
+
+- 📜 **L'Historien** connaît l'histoire de cette partie… jusqu'au jour de son arrivée. Sa mémoire affine les prédictions de Chronos.
+- 🔧 **L'Ingénieur** répare ce qui est cassé : il rend sa voix à un joueur réduit au silence, ou bloque un phénomène avant qu'il frappe.
+- 🩺 **Le Médecin** obéit à la **Séquence TS1** (*Timeline Security 1st*) : *« Ne pas blesser. »* Il protège ses coéquipiers de la nuit, et il peut même les soigner.
+
+### Les règles du temps
+
+- **Il n'y a pas de Voyageurs au début de la partie.** Ils arrivent plus tard, surtout la nuit : au matin, la victime des Hackers est toujours là… mais ce n'est plus elle.
+- **Une fois arrivé, un Voyageur ne repart jamais.** Il n'y a pas de retour vers le futur.
+- **Un Voyageur garde l'identité de son hôte.** S'il est déconnecté, l'écran affiche le rôle de la personne qu'il a remplacée. Tant que Chronos veille, le secret survit même à la chute.
+- **Le temps ne se laisse pas toujours plier.** Une brèche peut échouer, et une Purge peut ne rien donner. Si la requête est rejetée, cherchez l'explication… ou pas.
+- **Les Voyageurs jouent en plein jour, sur leur tablette.** Ils ne se réveillent jamais la nuit. Tout le monde a un carnet d'enquête : personne ne se trahit en regardant son écran.
+
+### Chronos
+
+Chronos est **parmi vous**. Il voit, à travers ses simulations, ce que pourrait être demain : qui sera purgé, qui les Hackers viseront, où se cachent les menaces. Parfois, il annonce une **Prophétie** à ses Voyageurs : à eux de la faire arriver. Mais une simulation n'est jamais une certitude, et chaque erreur brouille un peu plus le signal.
+
+Chronos gagne avec les **Internautes**. S'il réussit l'impossible, il peut même gagner **quand son camp perd**. Ce futur-là porte un nom : **le Futur verrouillé.**
+
+### Paradoxe
+
+> *« Je suis arrivé le premier. Je ne repartirai pas. »*
+
+Un Voyageur a désobéi. **Paradoxe** a goûté au présent, et il refuse de rendre ce corps. Pire : il veut que les autres Voyageurs lui obéissent, un par un, en silence.
+
+Paradoxe est peut-être là depuis le début. Il est peut-être arrivé par une brèche, que Chronos lui-même a ouverte sans le savoir. Seul **l'Élu** peut le purger. Et même purgé, il peut revenir un jour… affaibli.
+
+S'il prend le contrôle d'assez de Voyageurs et que les simulations de Chronos se brouillent, **la boucle temporelle se referme** : le futur ne répond plus, et Paradoxe règne seul sur la ligne temporelle. Chronos garde une arme ultime, la **Séquence TZ0** : il se sacrifie et révèle tous les Voyageurs. Si Chronos tombe, il reste une chance : traquer Paradoxe **avant la Purge suivante**. Sinon, c'est **l'Effondrement**.
+
+### Ce que vous devez retenir
+
+Le joueur à côté de vous est peut-être un Hacker, peut-être une Anomalie… **ou peut-être quelqu'un qui vient de l'après.**
+
+> *Chronos n'attend pas que vous le croyiez. Il attend que vous surviviez.*
 
 ## Les rôles
 
