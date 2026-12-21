@@ -9,7 +9,7 @@ MoonLAN est un jeu éducatif de déduction, inspiré du jeu traditionnel du Loup
 
 ## 2. Auteur
 
-Le jeu est édité à titre personnel et non professionnel par Justin RUSALEM, enseignant de mathématiques et de SNT. Contact : [justin.rusalem@gmail.com].
+Le jeu est édité à titre personnel et non professionnel par Justin RUSALEM, enseignant de mathématiques et de SNT.
 
 ## 3. Usage autorisé
 
