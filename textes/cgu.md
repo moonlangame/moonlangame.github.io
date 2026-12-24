@@ -1,7 +1,7 @@
 <!-- MoonLAN · Conditions générales d'utilisation — modifiable à la volée : le jeu relit ce fichier à chaque ouverture de la page.
      Syntaxe : ## Titre · ### Sous-titre · - liste · **gras** · *italique* · > note discrète · [texte](https://lien) · ligne vide = nouveau paragraphe. -->
 
-> Version du 22 novembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
+> Version du 24 décembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
 
 ## 1. Objet et esprit du jeu
 
@@ -31,7 +31,17 @@ Le jeu s'inspire du principe du Loup-Garou, jeu de déduction sociale de traditi
 
 MoonLAN ne reprend aucun nom de marque, logo, illustration, texte de règle ni visuel d'une édition commerciale existante. Il n'est affilié à aucun éditeur ni titulaire de droits, qui ne l'ont ni approuvé, ni parrainé.
 
-## 7. Données personnelles
+## 7. Hommage à la science-fiction
+
+MoonLAN est aussi une déclaration d'amour aux grandes œuvres de science-fiction. Certains rôles et certains modes y font des clins d'œil assumés, en hommage à leurs auteurs, et avec l'envie de donner aux joueurs, et notamment aux élèves, l'envie de découvrir ces œuvres :
+
+- **Asymof** et ses lois de la robotique saluent **Isaac Asimov** et les Trois Lois de la robotique, énoncées dans son cycle des Robots, ainsi que la Loi Zéro apparue plus tard dans ce même cycle. Le nom du rôle est un jeu de mots en hommage à l'auteur ; le personnage ne le représente pas.
+- Le **mode Voyageurs** (Chronos, Voyageurs, Paradoxe, protocole Omega) s'inspire librement de la série **Travelers** créée par Brad Wright.
+- **L'Élu**, la pluie de code de l'écran d'accueil et l'idée d'un réseau qui se rebelle font écho à **Matrix** des Wachowski et, plus largement, aux récits d'intelligences artificielles devenues incontrôlables.
+
+Ces références se limitent à des idées, des thèmes et des clins d'œil. MoonLAN ne reproduit aucun extrait, image, logo, musique ni personnage de ces œuvres, et n'est affilié à aucun de leurs auteurs, éditeurs ou producteurs, qui ne l'ont ni approuvé, ni parrainé. Les noms d'œuvres et d'auteurs cités appartiennent à leurs titulaires respectifs et ne sont mentionnés que pour rendre hommage et donner les sources d'inspiration.
+
+## 8. Données personnelles
 
 Le jeu ne crée aucun compte, ne dépose aucun cookie publicitaire ni traceur.
 
@@ -40,22 +50,22 @@ Le jeu ne crée aucun compte, ne dépose aucun cookie publicitaire ni traceur.
 - **Sur l'appareil.** La partie en cours, les réglages et l'identifiant technique de la tablette sont enregistrés uniquement dans le navigateur de l'appareil utilisé, pour permettre de reprendre une partie interrompue. Ils peuvent être effacés à tout moment en vidant les données du site.
 - **Services tiers.** L'affichage des polices de caractères et la génération du QR code peuvent faire appel à des services tiers (Google Fonts, cdnjs), qui reçoivent l'adresse IP de l'appareil. Un établissement qui souhaite l'éviter peut héberger le jeu avec ses polices et sa bibliothèque intégrées.
 
-## 8. Sons et typographies
+## 9. Sons et typographies
 
 Les polices Inter, Rajdhani et JetBrains Mono sont distribuées sous licence libre SIL Open Font License 1.1.
 
-## 9. Responsabilité
+## 10. Responsabilité
 
 Le jeu est fourni « en l'état », sans garantie d'aucune sorte. L'enseignant ou l'adulte qui anime une partie reste responsable de son usage pédagogique, de l'encadrement des élèves et du climat de la partie. Dans les limites permises par la loi, l'auteur ne saurait être tenu responsable d'un dommage résultant de l'utilisation du jeu ou de l'impossibilité de l'utiliser, notamment d'une coupure du relais réseau.
 
-## 10. Mineurs et respect
+## 11. Mineurs et respect
 
 Le jeu s'adresse notamment à des élèves mineurs. Il est conçu pour être utilisé sous la responsabilité d'un adulte, ne propose aucun échange de messages libres entre joueurs et aucun contenu inapproprié. Les accusations et les éliminations font partie du jeu : elles visent des rôles, jamais des personnes.
 
-## 11. Signalement et retrait
+## 12. Signalement et retrait
 
-Toute personne, et notamment tout titulaire de droits, qui estimerait qu'un élément du jeu porte atteinte à ses droits ou pose problème est invitée à le signaler à l'adresse de contact. L'auteur s'engage à examiner chaque demande dans les meilleurs délais et, si elle est fondée, à retirer ou modifier l'élément concerné.
+Toute personne, et notamment tout titulaire de droits, qui estimerait qu'un élément du jeu porte atteinte à ses droits ou pose problème est invitée à le signaler en ouvrant un signalement (« issue ») sur le dépôt GitHub du jeu, github.com/moonlangame/moonlangame.github.io. L'auteur s'engage à examiner chaque demande dans les meilleurs délais et, si elle est fondée, à retirer ou modifier l'élément concerné.
 
-## 12. Modifications et droit applicable
+## 13. Modifications et droit applicable
 
 Ces conditions peuvent évoluer ; la version en vigueur est celle affichée dans le jeu. Elles sont soumises au droit français. En cas de difficulté, une solution amiable sera recherchée avant toute autre démarche.
