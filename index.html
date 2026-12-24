@@ -1774,7 +1774,7 @@ body.fluide .c-url{word-break:break-all;font-size:13px}
 <div id="app"></div>
 <script>
 'use strict';
-const BUILD = '1302eeea';
+const BUILD = '769e8e23';
 // MoonLAN — moteur de règles (v0.1)
 // Pur JavaScript, sans dépendance : utilisable tel quel dans l'appli (navigateur) et dans la simulation (Node).
 // Les décisions des joueurs arrivent de l'extérieur (tablettes ou joueurs simulés) via l'objet `ask`.
@@ -3946,7 +3946,7 @@ function dessinerQR(el, texte, taille, sombre = '#05080F', clair = '#E9EEF4') {
 
 // MoonLAN — règles du jeu et conditions générales d'utilisation
 
-const TXT_REGLES = `## Le principe
+let TXT_REGLES = `## Le principe
 
 Une attaque silencieuse frappe le réseau. Parmi vous se cachent des **Hackers**, et peut-être des **Anomalies** : des programmes devenus incontrôlables. Chaque joueur reçoit en secret une **identité numérique** (un rôle). Les Internautes doivent démasquer les menaces avant que le réseau ne tombe.
 
@@ -4064,7 +4064,7 @@ Chaque jour, un **défi SNT** est tiré : soit un quiz de 3 questions, soit un m
 - On attaque les rôles, jamais les personnes : c'est un jeu.
 - L'Admin réseau a toujours le dernier mot.`;
 
-const TXT_CGU = `> Version du 22 novembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
+let TXT_CGU = `> Version du 22 novembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
 
 ## 1. Objet et esprit du jeu
 
@@ -4072,7 +4072,7 @@ MoonLAN est un jeu éducatif de déduction, inspiré du jeu traditionnel du Loup
 
 ## 2. Auteur
 
-Le jeu est édité à titre personnel et non professionnel par Justin RUSALEM, enseignant de mathématiques et de SNT. Contact : [justin.rusalem@gmail.com].
+Le jeu est édité à titre personnel et non professionnel par Justin RUSALEM, enseignant de mathématiques et de SNT.
 
 ## 3. Usage autorisé
 
@@ -4122,6 +4122,10 @@ Toute personne, et notamment tout titulaire de droits, qui estimerait qu'un él�
 ## 12. Modifications et droit applicable
 
 Ces conditions peuvent évoluer ; la version en vigueur est celle affichée dans le jeu. Elles sont soumises au droit français. En cas de difficulté, une solution amiable sera recherchée avant toute autre démarche.`;
+// 24/12 : les règles et les CGU publiées dans textes/*.md priment partout (écran, télécommande, tablettes), pas seulement sur les pages Règles / CGU
+if (typeof location !== 'undefined' && /^https?:/.test(location.protocol) && typeof fetch === 'function') ['regles', 'cgu'].forEach(q => fetch(`textes/${q}.md?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.text() : null)
+  .then(x => { if (!x || !x.trim()) return; const t = x.replace(/<!--[\s\S]*?-->/g, '').trim(); if (q === 'cgu') TXT_CGU = t; else TXT_REGLES = t;
+    try { if (typeof MODE !== 'undefined' && MODE === 'accueil' && typeof TB !== 'undefined' && TB.panneau === q) allerAccueil(q, true); } catch (e) { } }).catch(() => { }));
 
 // D136 : textes modifiables (comme Pi-ckles) — textes/regles.md et textes/cgu.md, posés à côté de la page ;
 // introuvables (page ouverte en double-clic, dossier absent) : la version intégrée ci-dessus s'affiche
