@@ -39,11 +39,10 @@ Un joueur déconnecté ne parle plus, ne vote plus et ne révèle rien. Juste ap
 
 Selon les réglages de l'Admin réseau, les déconnectés ont aussi d'autres moyens de peser sur la partie, **tant que l'Expert forensique est en ligne** (c'est lui qui fait parler les morts) :
 
-- **Épitaphe** : avant de tomber, chaque joueur choisit sur sa carte une dernière phrase parmi une liste. Elle s'affiche au tableau à sa déconnexion.
-- **Hantise** : chaque nuit, chaque déconnecté hante un joueur encore connecté. Le matin, le tableau affiche qui est suivi par combien de fantômes. Vérité ou bluff : aux vivants d'en juger.
-- **Jury d'outre-tombe** : pendant la Purge, les déconnectés votent eux aussi sur leur tablette. Si la majorité d'entre eux (3 déconnectés au moins) vise le même joueur, celui-ci reçoit **une voix de plus**. Une seule fois par partie.
+- **Hantise** : certaines nuits, au hasard (jamais deux nuits de suite), chaque déconnecté hante un joueur encore connecté. Le matin, le tableau affiche qui est suivi par combien de fantômes. Vérité ou bluff : aux vivants d'en juger.
+- **Jury d'outre-tombe** : pendant la Purge, les déconnectés votent eux aussi sur leur tablette. Si la majorité d'entre eux (3 déconnectés au moins) vise le même joueur, celui-ci reçoit **une voix de plus**. Le jury ne se réunit qu'à une seule Purge par partie, tirée au hasard.
 
-Si l'Expert forensique est déconnecté (ou absent de la partie), les morts se taisent : plus de hantise ni de jury, et les épitaphes n'arrivent plus qu'en morceaux.
+Si l'Expert forensique est déconnecté (ou absent de la partie), les morts se taisent : plus de hantise ni de jury.
 
 ## ⏳ Mode Voyageurs
 
@@ -76,7 +75,7 @@ Chaque Voyageur a une mission : réparer le présent pour sauver l'avenir.
 - **Une fois arrivé, un Voyageur ne repart jamais.** Il n'y a pas de retour vers le futur.
 - **Un Voyageur garde l'identité de son hôte.** S'il est déconnecté, l'écran affiche le rôle de la personne qu'il a remplacée. Tant que Chronos veille, le secret survit même à la chute.
 - **Le temps ne se laisse pas toujours plier.** Une brèche peut échouer, et une Purge peut ne rien donner. Si la requête est rejetée, cherchez l'explication… ou pas.
-- **Les Voyageurs jouent en plein jour, sur leur tablette.** Ils ne se réveillent jamais la nuit. Tout le monde a un carnet d'enquête : personne ne se trahit en regardant son écran.
+- **Les Voyageurs jouent en plein jour, sur leur tablette.** Ils ne se réveillent jamais la nuit. Tout le monde a le même terminal de journée (soupçons, code à décrypter, nœud à réparer) : personne ne se trahit en regardant son écran.
 
 ### Chronos
 
@@ -103,6 +102,15 @@ Le joueur à côté de vous est peut-être un Hacker, peut-être une Anomalie…
 ## Les rôles
 
 Chaque rôle a une carte et un pouvoir. Le **Codex** les présente tous : touche une carte pour lire sa règle complète.
+
+## Mode Classe SNT
+
+Avec une classe de Seconde, l'Admin réseau peut activer le **mode Classe SNT** : des questions sur le programme de SNT (Internet, le Web, les réseaux sociaux, les données, la localisation, les objets connectés, la photo numérique, la programmation et l'intelligence artificielle).
+
+Chaque jour, un **défi SNT** est tiré : soit un quiz de 3 questions, soit un mini-jeu en un seul essai (Binaire express, Pixel RVB, Trilatération, Routage, IP ou pas IP, Que va afficher Python ?, Entraîne le neurone, Message chiffré, Le centre du réseau). Seuls les thèmes cochés par l'Admin réseau sont tirés.
+
+- **Les déconnectés** jouent leur défi d'outre-tombe pendant le Diagnostic ; le reste du temps, ils observent. Trois bonnes réponses au quiz, ou un mini-jeu réussi, leur donnent un **pouvoir des morts**, tiré au hasard : Murmure, Voix d'outre-tombe, Poltergeist, Gardien spectral, Mémoire vive ou Mauvais œil. Un mort joue toujours pour son camp. Deux pouvoirs des morts au plus par jour.
+- **Avec le mode Voyageurs**, les vivants ont aussi leur défi, pendant le Diagnostic seulement, en version courte pour laisser la place au débat : une seule question, ou un mini-jeu rapide (Binaire express, IP ou pas IP, Que va afficher Python ?). Chaque défi réussi rapporte des points pour le prix « Tête de réseau » en fin de partie.
 
 ## Fair-play
 
