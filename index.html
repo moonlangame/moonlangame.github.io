@@ -1774,7 +1774,7 @@ body.fluide .c-url{word-break:break-all;font-size:13px}
 <div id="app"></div>
 <script>
 'use strict';
-const BUILD = '769e8e23';
+const BUILD = '1afd48f2';
 // MoonLAN — moteur de règles (v0.1)
 // Pur JavaScript, sans dépendance : utilisable tel quel dans l'appli (navigateur) et dans la simulation (Node).
 // Les décisions des joueurs arrivent de l'extérieur (tablettes ou joueurs simulés) via l'objet `ask`.
@@ -2210,6 +2210,7 @@ function resoudreNuit(g, a, ask) {
     if (s.vivant && !protege(s.id) && roleJoue(s) !== 'erreur404' && roleJoue(s) !== 'ia') deconnecter(g, s.id, 'script', { direct: true, votants: [admin.id] }, ask);
   }
 
+  const vientDArriver = c => (ROLES_VOY.includes(c.role) || c.role === 'v001') && c.arriveCle === g.nuit + ':' + g.jour + ':' + g._phase;   // 24/12 : le Glitch visait l'hôte, pas le Voyageur arrivé cette nuit
   // 9. Glitch : 1, 2 ou 3 infections selon le nombre de joueurs (D24 revu)
   const glitch = role('glitch');
   if (glitch && glitch.vivant && bride(g, glitch.id) && (a.glitch || []).length) log(g, 'asymof_loi1', { id: glitch.id, quoi: 'glitch' });   // 23/12 : 1re loi
@@ -2217,13 +2218,13 @@ function resoudreNuit(g, a, ask) {
     const n = infectionsGlitch(g.players.length);
     (a.glitch || []).slice(0, n).forEach(id => {
       const c = P(g, id);
-      if (c.vivant && id !== glitch.id && !protege(id) && !['erreur404', 'ia', 'elu', 'directeur'].includes(roleJoue(c))) { c.infecte = true; if (c.pion) c.pion = false; }   // l'IA est immunisée contre le Glitch
+      if (c.vivant && id !== glitch.id && !protege(id) && !vientDArriver(c) && !['erreur404', 'ia', 'elu', 'directeur'].includes(roleJoue(c))) { c.infecte = true; if (c.pion) c.pion = false; }   // l'IA est immunisée contre le Glitch
       const vv = vivants(g); if (vv.length && vv.filter(x => x.infecte).length * 2 >= vv.length) g.stats.patientZero = true;
     });
   }
   // visage de Glitch : une infection
   if (dfAct && dfAct.type === 'glitch') dfAct.ids.map(id => P(g, id)).forEach(c => { if (!c.vivant) return; log(g, 'action_deepfake', { type: 'glitch', id: c.id });   // D146 : autant d'infections que le Glitch
-    if (!protege(c.id) && !['erreur404', 'ia', 'elu', 'directeur'].includes(roleJoue(c))) { c.infecte = true; if (c.pion) c.pion = false; } });
+    if (!protege(c.id) && !vientDArriver(c) && !['erreur404', 'ia', 'elu', 'directeur'].includes(roleJoue(c))) { c.infecte = true; if (c.pion) c.pion = false; } });
 
   // 10. Fake Newser : accusation privée (D21)
   if (role('fakenewser') && a.fakenews) { g.fnEnAttente = a.fakenews.filter(id => P(g, id).vivant); g.fnPaire = a.fakenews.slice(); a.fakenews.filter(id => P(g, id).role !== 'directeur').forEach(id => infos[id] = { ...(infos[id] || {}), fakenews: a.fakenews.find(x => x !== id) }); }
@@ -4064,7 +4065,7 @@ Chaque jour, un **défi SNT** est tiré : soit un quiz de 3 questions, soit un m
 - On attaque les rôles, jamais les personnes : c'est un jeu.
 - L'Admin réseau a toujours le dernier mot.`;
 
-let TXT_CGU = `> Version du 22 novembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
+let TXT_CGU = `> Version du 24 décembre 2026. En utilisant MoonLAN, vous acceptez les présentes conditions.
 
 ## 1. Objet et esprit du jeu
 
@@ -4094,7 +4095,17 @@ Le jeu s'inspire du principe du Loup-Garou, jeu de déduction sociale de traditi
 
 MoonLAN ne reprend aucun nom de marque, logo, illustration, texte de règle ni visuel d'une édition commerciale existante. Il n'est affilié à aucun éditeur ni titulaire de droits, qui ne l'ont ni approuvé, ni parrainé.
 
-## 7. Données personnelles
+## 7. Hommage à la science-fiction
+
+MoonLAN est aussi une déclaration d'amour aux grandes œuvres de science-fiction. Certains rôles et certains modes y font des clins d'œil assumés, en hommage à leurs auteurs, et avec l'envie de donner aux joueurs, et notamment aux élèves, l'envie de découvrir ces œuvres :
+
+- **Asymof** et ses lois de la robotique saluent **Isaac Asimov** et les Trois Lois de la robotique, énoncées dans son cycle des Robots, ainsi que la Loi Zéro apparue plus tard dans ce même cycle. Le nom du rôle est un jeu de mots en hommage à l'auteur ; le personnage ne le représente pas.
+- Le **mode Voyageurs** (Chronos, Voyageurs, Paradoxe, protocole Omega) s'inspire librement de la série **Travelers** créée par Brad Wright.
+- **L'Élu**, la pluie de code de l'écran d'accueil et l'idée d'un réseau qui se rebelle font écho à **Matrix** des Wachowski et, plus largement, aux récits d'intelligences artificielles devenues incontrôlables.
+
+Ces références se limitent à des idées, des thèmes et des clins d'œil. MoonLAN ne reproduit aucun extrait, image, logo, musique ni personnage de ces œuvres, et n'est affilié à aucun de leurs auteurs, éditeurs ou producteurs, qui ne l'ont ni approuvé, ni parrainé. Les noms d'œuvres et d'auteurs cités appartiennent à leurs titulaires respectifs et ne sont mentionnés que pour rendre hommage et donner les sources d'inspiration.
+
+## 8. Données personnelles
 
 Le jeu ne crée aucun compte, ne dépose aucun cookie publicitaire ni traceur.
 
@@ -4103,23 +4114,23 @@ Le jeu ne crée aucun compte, ne dépose aucun cookie publicitaire ni traceur.
 - **Sur l'appareil.** La partie en cours, les réglages et l'identifiant technique de la tablette sont enregistrés uniquement dans le navigateur de l'appareil utilisé, pour permettre de reprendre une partie interrompue. Ils peuvent être effacés à tout moment en vidant les données du site.
 - **Services tiers.** L'affichage des polices de caractères et la génération du QR code peuvent faire appel à des services tiers (Google Fonts, cdnjs), qui reçoivent l'adresse IP de l'appareil. Un établissement qui souhaite l'éviter peut héberger le jeu avec ses polices et sa bibliothèque intégrées.
 
-## 8. Sons et typographies
+## 9. Sons et typographies
 
 Les polices Inter, Rajdhani et JetBrains Mono sont distribuées sous licence libre SIL Open Font License 1.1.
 
-## 9. Responsabilité
+## 10. Responsabilité
 
 Le jeu est fourni « en l'état », sans garantie d'aucune sorte. L'enseignant ou l'adulte qui anime une partie reste responsable de son usage pédagogique, de l'encadrement des élèves et du climat de la partie. Dans les limites permises par la loi, l'auteur ne saurait être tenu responsable d'un dommage résultant de l'utilisation du jeu ou de l'impossibilité de l'utiliser, notamment d'une coupure du relais réseau.
 
-## 10. Mineurs et respect
+## 11. Mineurs et respect
 
 Le jeu s'adresse notamment à des élèves mineurs. Il est conçu pour être utilisé sous la responsabilité d'un adulte, ne propose aucun échange de messages libres entre joueurs et aucun contenu inapproprié. Les accusations et les éliminations font partie du jeu : elles visent des rôles, jamais des personnes.
 
-## 11. Signalement et retrait
+## 12. Signalement et retrait
 
-Toute personne, et notamment tout titulaire de droits, qui estimerait qu'un élément du jeu porte atteinte à ses droits ou pose problème est invitée à le signaler à l'adresse de contact. L'auteur s'engage à examiner chaque demande dans les meilleurs délais et, si elle est fondée, à retirer ou modifier l'élément concerné.
+Toute personne, et notamment tout titulaire de droits, qui estimerait qu'un élément du jeu porte atteinte à ses droits ou pose problème est invitée à le signaler en ouvrant un signalement (« issue ») sur le dépôt GitHub du jeu, github.com/moonlangame/moonlangame.github.io. L'auteur s'engage à examiner chaque demande dans les meilleurs délais et, si elle est fondée, à retirer ou modifier l'élément concerné.
 
-## 12. Modifications et droit applicable
+## 13. Modifications et droit applicable
 
 Ces conditions peuvent évoluer ; la version en vigueur est celle affichée dans le jeu. Elles sont soumises au droit français. En cas de difficulté, une solution amiable sera recherchée avant toute autre démarche.`;
 // 24/12 : les règles et les CGU publiées dans textes/*.md priment partout (écran, télécommande, tablettes), pas seulement sur les pages Règles / CGU
